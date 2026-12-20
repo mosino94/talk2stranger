@@ -4,15 +4,14 @@ import {
   ChevronRight,
   Download,
   Menu,
-  MessageCircle,
   Moon,
-  Phone,
   SlidersHorizontal,
   Sun,
 } from 'lucide-react';
 import type { MatchMode, ThemeMode, UserPreferences } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
 import { BrandLogo } from './BrandLogo';
+import { ChatBubbleFilledIcon, PhoneFilledIcon } from './NativeIcons';
 
 interface LandingPageProps {
   theme: ThemeMode;
@@ -57,7 +56,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       className={`landing-page ${isDark ? 'landing-page--dark' : ''}`}
       id="landing-page"
     >
-      {/* Responsive Editorial Hero Background (Light Sunset Pier / Dark Night Lake) */}
+      {/* Editorial Hero Photography (Light Sunset Pier / Dark Night Lake) */}
       <div className="landing-bg" aria-hidden="true">
         {isDark ? (
           <img
@@ -83,13 +82,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="landing-bg-scrim" />
       </div>
 
-      {/* Top Navigation Bar */}
+      {/* Top Navigation Bar (exact minimal match to pasted_3.png) */}
       <header className="landing-nav">
         <div className="landing-brand-pill">
           <BrandLogo greenWave={isDark} />
         </div>
 
-        <div className="online-badge" aria-live="polite">
+        <div className="online-inline-stat" aria-live="polite">
           <span className="online-dot" />
           <span>{onlineCount.toLocaleString()} online</span>
         </div>
@@ -112,7 +111,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             id="btn-install-app"
             onClick={onOpenInstallModal}
           >
-            <Download size={14} />
+            <Download size={14} strokeWidth={2.2} />
             <span>Install App</span>
           </button>
 
@@ -120,8 +119,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             type="button"
             className="icon-circle-light menu-trigger-btn"
             id="btn-open-site-menu"
-            aria-label="Open menu for Blog, Safety, Terms and About"
-            title="Menu (Updates, Safety, Terms, About)"
+            aria-label="Open menu"
             onClick={onOpenMenuDrawer}
           >
             <Menu size={17} strokeWidth={2.2} />
@@ -149,24 +147,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   aria-hidden="true"
                 >
                   <path
-                    d="M4 9.5C56 3.5 148 2.5 216 8.5"
-                    stroke={isDark ? '#E8925A' : '#C86A3A'}
-                    strokeWidth="3.2"
+                    d="M4 10C62 3.2 152 2.4 216 8.2"
+                    stroke={isDark ? '#E8925A' : '#C86737'}
+                    strokeWidth="2.8"
                     strokeLinecap="round"
                   />
                 </svg>
               </span>
               <svg
                 className="landing-heart"
-                width="26"
-                height="26"
+                width="24"
+                height="24"
                 viewBox="0 0 28 28"
                 fill="none"
                 aria-hidden="true"
               >
                 <path
                   d="M14 23.5C14 23.5 4.5 17 4.5 10.5C4.5 7.4 6.9 5 9.8 5C11.8 5 13.4 6.1 14 7.7C14.6 6.1 16.2 5 18.2 5C21.1 5 23.5 7.4 23.5 10.5C23.5 17 14 23.5 14 23.5Z"
-                  stroke={isDark ? '#E8925A' : '#CF7243'}
+                  stroke={isDark ? '#E8925A' : '#CC6C3D'}
                   strokeWidth="2.1"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -182,7 +180,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </section>
 
           <section className="landing-controls-block" aria-label="Start Matching">
-            {/* Frosted Liquid-Glass Mode Selector Pills */}
+            {/* Convex Liquid-Glass Mode Selector Capsules (exact pasted_3.png feel) */}
             <div className="mode-pills-row">
               <button
                 type="button"
@@ -191,10 +189,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => onSelectMode('voice')}
               >
                 <span className="mode-glass-left">
-                  <Phone size={18} />
+                  <PhoneFilledIcon size={19} className="mode-filled-icon" />
                   <span>Voice Call</span>
                 </span>
-                <ChevronRight size={17} opacity={0.65} />
+                <ChevronRight size={17} opacity={0.6} />
               </button>
 
               <button
@@ -204,15 +202,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => onSelectMode('chat')}
               >
                 <span className="mode-glass-left">
-                  <MessageCircle size={18} />
+                  <ChatBubbleFilledIcon size={19} className="mode-filled-icon" />
                   <span>Text Chat</span>
                 </span>
-                <ChevronRight size={17} opacity={0.65} />
+                <ChevronRight size={17} opacity={0.6} />
               </button>
             </div>
 
-            {/* 18+ & Rules Checkboxes */}
-            <div className="consent-row">
+            {/* Clean Direct Checkboxes over Warm Glass Horizon (no heavy pill box) */}
+            <div className="consent-row-bare">
               <label className="consent-check">
                 <input
                   type="checkbox"
@@ -246,7 +244,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </label>
             </div>
 
-            {/* Primary CTA Button */}
+            {/* Matte Obsidian Primary CTA */}
             <button
               type="button"
               id="btn-find-stranger"
@@ -255,12 +253,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={onStartMatching}
             >
               <span>Find Stranger</span>
-              <ArrowRight size={20} />
+              <ArrowRight size={20} strokeWidth={2} />
             </button>
 
-            {/* Active Users Social Proof + Filter Trigger */}
+            {/* Clean Bottom Active Now Strip (directly over wooden pier like pasted_3.png) */}
             <div className="landing-footer-strip">
-              <div className="avatar-stack-wrap">
+              <div className="avatar-stack-bare">
                 <div className="avatar-stack">
                   <img src={APP_IMAGES.avatar1} alt="Active member" />
                   <img src={APP_IMAGES.avatar2} alt="Active member" />
@@ -275,14 +273,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 id="btn-open-filters"
-                className="prefs-chip-btn"
+                className="prefs-subtle-btn"
+                title="Interests & Language"
                 onClick={onOpenPrefsModal}
               >
                 <SlidersHorizontal size={14} />
                 <span>
                   {prefs.interests.length > 0
                     ? `${prefs.interests.length} Tags`
-                    : 'Global'}
+                    : 'Filters'}
                 </span>
               </button>
             </div>

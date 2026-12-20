@@ -3134,3 +3134,476 @@ img {
 .drawer-legal-links button:hover {
   color: var(--text-primary);
 }
+
+/* =====================================================
+   PHOTOREALISTIC LUXURY PASS (EXACT REFERENCE FIDELITY)
+   ===================================================== */
+
+/* 1. Landing Page Bare Editorial Polish (matches pasted_3.png) */
+.online-inline-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f2329;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.landing-page--dark .online-inline-stat {
+  color: #f2f6f3;
+}
+
+.landing-script {
+  font-size: clamp(3.4rem, 11.5vw, 5.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* 3D Convex Pearlescent Liquid-Glass Mode Capsules (no cheap green border!) */
+.mode-glass-pill {
+  padding: 15px 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 250, 0.84) 0%,
+    rgba(235, 227, 220, 0.66) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 28px rgba(38, 28, 18, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(90, 72, 54, 0.08);
+  color: #20242c;
+}
+
+.mode-glass-pill.is-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(246, 240, 234, 0.82) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 14px 32px rgba(32, 24, 16, 0.2),
+    inset 0 2px 2px rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
+}
+
+.mode-filled-icon {
+  color: #363b45;
+  flex-shrink: 0;
+}
+
+.landing-page--dark .mode-filled-icon {
+  color: #eef3f0;
+}
+
+.consent-row-bare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 4px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f2228;
+  text-shadow: 0 1px 10px rgba(255, 246, 236, 0.85);
+}
+
+@media (min-width: 768px) {
+  .consent-row-bare {
+    justify-content: flex-start;
+  }
+}
+
+.landing-page--dark .consent-row-bare {
+  color: rgba(242, 246, 243, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+.avatar-stack-bare {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-stack-bare .active-now-text {
+  color: #1c2026;
+  text-shadow: 0 1px 10px rgba(255, 248, 240, 0.9);
+}
+
+.landing-page--dark .avatar-stack-bare .active-now-text {
+  color: #f2f6f3;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+.prefs-subtle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 248, 0.66);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  color: #20242c;
+}
+
+.landing-page--dark .prefs-subtle-btn {
+  background: rgba(22, 28, 25, 0.68);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f5f2;
+}
+
+/* 2. Crisp Unblurred Sunset & Night Lake Voice Call Stage (matches pasted.png & pasted_2.png) */
+.call-stage--light {
+  color: #1c1f24;
+}
+
+.call-stage--dark {
+  color: #ffffff;
+}
+
+.call-backdrop {
+  transform: none;
+  filter: none;
+}
+
+.call-stage--light .call-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(252, 246, 238, 0.72) 0%,
+    rgba(252, 246, 238, 0.14) 38%,
+    rgba(252, 246, 238, 0) 58%,
+    rgba(28, 22, 16, 0.42) 100%
+  );
+}
+
+.call-stage--dark .call-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 18, 0.44) 0%,
+    rgba(10, 14, 18, 0.16) 44%,
+    rgba(8, 11, 14, 0.68) 100%
+  );
+}
+
+.call-brand-center {
+  font-size: 16px;
+  color: inherit;
+}
+
+.call-stage--light .call-icon-btn {
+  background: rgba(255, 252, 247, 0.74);
+  color: #1e2228;
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(42, 30, 18, 0.08);
+}
+
+.call-stage--dark .call-icon-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.call-online-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  margin-bottom: 2px;
+}
+
+.call-stage--light .call-partner-name {
+  color: #171a1f;
+  text-shadow: 0 2px 16px rgba(255, 248, 240, 0.9);
+}
+
+.call-country-line {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  opacity: 0.86;
+}
+
+.call-stage--light .call-big-timer {
+  color: #25221e;
+  font-weight: 600;
+  text-shadow: 0 1px 12px rgba(255, 248, 240, 0.9);
+}
+
+.call-stage--light .call-ctrl-item {
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.call-ctrl-circle {
+  width: 60px;
+  height: 60px;
+  background: rgba(58, 52, 48, 0.64);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+  color: #ffffff;
+}
+
+.call-ctrl-circle--end {
+  background: #e53935;
+  border-color: rgba(255, 165, 165, 0.35);
+  box-shadow: 0 10px 26px rgba(229, 57, 53, 0.48);
+}
+
+.call-controls-area {
+  gap: 10px;
+  padding: 0 20px 22px;
+}
+
+/* 3. Crisp Sunset/Night Lake Chat Stage (matches pasted.png & pasted_2.png) */
+.chat-wallpaper {
+  opacity: 1;
+  object-position: center 75%;
+}
+
+.chat-wallpaper-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 242, 234, 0.92) 0%,
+    rgba(248, 242, 234, 0.72) 45%,
+    rgba(248, 242, 234, 0.16) 76%,
+    rgba(248, 242, 234, 0.08) 100%
+  );
+}
+
+[data-theme='dark'] .chat-wallpaper-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 20, 18, 0.88) 0%,
+    rgba(16, 20, 18, 0.68) 48%,
+    rgba(16, 20, 18, 0.28) 80%,
+    rgba(16, 20, 18, 0.45) 100%
+  );
+}
+
+.chat-header {
+  background: rgba(248, 242, 234, 0.86);
+  border-bottom: 1px solid rgba(120, 96, 70, 0.1);
+}
+
+[data-theme='dark'] .chat-header {
+  background: rgba(20, 25, 22, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chat-nav-back,
+.chat-header-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+}
+
+.chat-nav-back:hover,
+.chat-header-icon:hover {
+  background: var(--bg-surface-muted);
+}
+
+.chat-composer-wrap {
+  background: transparent;
+  border-top: none;
+  padding: 8px 14px 16px;
+}
+
+.chat-composer {
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 26px rgba(34, 24, 14, 0.12);
+}
+
+[data-theme='dark'] .chat-composer {
+  background: rgba(26, 32, 29, 0.92);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* 4. Seamless Parchment Lists & Edge-to-Edge PC Sidebar (exact pasted_2.png bottom-right) */
+.desktop-rail {
+  background: #141917;
+}
+
+.rail-nav-btn {
+  border-radius: 0;
+  margin: 0 -16px;
+  padding: 12px 24px;
+}
+
+.rail-nav-btn.is-active {
+  background: linear-gradient(90deg, rgba(50, 148, 86, 0.88) 0%, rgba(50, 148, 86, 0.18) 100%);
+  box-shadow: none;
+}
+
+.rail-sunset-bleed {
+  position: relative;
+  width: 100%;
+  height: 235px;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rail-sunset-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 60%;
+  transition: transform 0.35s ease;
+}
+
+.rail-sunset-bleed:hover .rail-sunset-img {
+  transform: scale(1.04);
+}
+
+.rail-sunset-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #141917 0%,
+    rgba(20, 25, 23, 0.62) 32%,
+    rgba(20, 25, 23, 0.14) 70%,
+    rgba(16, 18, 17, 0.45) 100%
+  );
+}
+
+.rail-sunset-copy {
+  position: relative;
+  z-index: 2;
+  padding: 26px 20px 18px;
+  color: #ffffff;
+}
+
+.rail-sunset-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.22;
+  font-weight: 600;
+}
+
+.rail-sunset-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.panel-bare-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+}
+
+.panel-bare-icon:hover {
+  background: var(--bg-surface-muted);
+}
+
+.search-box {
+  background: rgba(120, 96, 70, 0.08);
+  border-color: transparent;
+  border-radius: 12px;
+}
+
+[data-theme='dark'] .search-box {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.panel-scroll--seamless {
+  padding: 0 0 84px;
+  gap: 0;
+}
+
+@media (min-width: 960px) {
+  .panel-scroll--seamless {
+    padding-bottom: 20px;
+  }
+}
+
+.person-row-flat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  transition: background 0.14s ease;
+}
+
+.person-row-flat:hover {
+  background: rgba(120, 96, 70, 0.055);
+}
+
+[data-theme='dark'] .person-row-flat:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.person-row-flat.is-selected {
+  background: rgba(50, 138, 82, 0.09);
+}
+
+.flat-call-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.flat-call-icon:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-muted);
+}
+
+.flat-chat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-green);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.flat-chat-icon:hover {
+  transform: scale(1.08);
+  background: var(--brand-green-soft);
+}

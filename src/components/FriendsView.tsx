@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
-import {
-  Bell,
-  MessageCircle,
-  Phone,
-  Plus,
-  Search,
-  Users,
-} from 'lucide-react';
+import { Bell, Plus, Search, Users } from 'lucide-react';
 import type { FriendRequestItem, StrangerProfile } from '../types/app';
+import { ChatBubbleFilledIcon, PhoneFilledIcon } from './NativeIcons';
 
 interface FriendsViewProps {
   friends: StrangerProfile[];
@@ -47,7 +41,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
     <>
       <header className="panel-header">
         <div className="panel-header-left">
-          <Users size={22} />
+          <Users size={21} strokeWidth={1.9} />
           <h2 className="panel-title">
             {section === 'friends' ? 'My Friends' : 'Friend Requests'}
           </h2>
@@ -55,7 +49,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
 
         <button
           type="button"
-          className="icon-btn"
+          className="panel-bare-icon"
           title={section === 'friends' ? 'Find New Stranger' : 'Back to Friends'}
           onClick={
             section === 'friends'
@@ -63,7 +57,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
               : () => setSection('friends')
           }
         >
-          {section === 'friends' ? <Plus size={19} /> : <Bell size={18} />}
+          {section === 'friends' ? <Plus size={21} /> : <Bell size={19} />}
         </button>
       </header>
 
@@ -73,7 +67,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
           className={`underline-tab ${section === 'friends' ? 'is-active' : ''}`}
           onClick={() => setSection('friends')}
         >
-          Friends ({friends.length})
+          Friends
         </button>
         <button
           type="button"
@@ -88,7 +82,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
       {section === 'friends' ? (
         <>
           <div className="search-box">
-            <Search size={16} />
+            <Search size={15} />
             <input
               type="text"
               placeholder="Search friends..."
@@ -97,11 +91,11 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
             />
           </div>
 
-          <div className="panel-scroll">
+          <div className="panel-scroll panel-scroll--seamless">
             {filteredFriends.map((friend) => (
               <div
                 key={friend.id}
-                className={`person-card ${
+                className={`person-row-flat ${
                   activePartnerId === friend.id ? 'is-selected' : ''
                 }`}
               >
@@ -121,7 +115,6 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                   <div className="person-meta">
                     <div className="person-name">
                       <span>{friend.name}</span>
-                      <span style={{ fontSize: 13 }}>{friend.flag}</span>
                     </div>
                     <div
                       className={`person-sub ${friend.online ? 'is-online' : ''}`}
@@ -144,21 +137,21 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 <div className="person-actions">
                   <button
                     type="button"
-                    className="quick-action-btn"
+                    className="flat-call-icon"
                     aria-label={`Voice call ${friend.name}`}
                     title="Voice Call"
                     onClick={() => onCallFriend(friend)}
                   >
-                    <Phone size={16} />
+                    <PhoneFilledIcon size={18} />
                   </button>
                   <button
                     type="button"
-                    className="quick-action-btn quick-action-btn--green"
+                    className="flat-chat-icon"
                     aria-label={`Chat with ${friend.name}`}
                     title="Open Chat"
                     onClick={() => onChatFriend(friend)}
                   >
-                    <MessageCircle size={16} />
+                    <ChatBubbleFilledIcon size={19} />
                   </button>
                 </div>
               </div>

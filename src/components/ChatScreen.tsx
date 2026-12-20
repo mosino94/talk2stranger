@@ -1,20 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertOctagon,
-  ArrowLeft,
   CheckCheck,
-  Image as ImageIcon,
-  Mic,
+  ChevronLeft,
   MoreVertical,
-  Phone,
-  Send,
+  Paperclip,
   SkipForward,
   Smile,
   UserPlus,
 } from 'lucide-react';
 import type { ChatMessage, StrangerProfile, ThemeMode } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
-import { ICEBREAKERS } from '../data/mockData';
+import { PhoneFilledIcon, SendFilledIcon } from './NativeIcons';
 
 interface ChatScreenProps {
   partner: StrangerProfile;
@@ -93,23 +90,24 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
 
   return (
     <div className="chat-stage" id="chat-screen">
-      {/* Sunset / Night Lakeside Wallpaper */}
+      {/* Crisp Sunset / Night Lakeside Backdrop with airy top sky fade (exact pasted.png & pasted_2.png) */}
       <img
         src={theme === 'dark' ? APP_IMAGES.lakeDark : APP_IMAGES.lakeLight}
         alt=""
         className="chat-wallpaper"
       />
+      <div className="chat-wallpaper-fade" aria-hidden="true" />
 
-      {/* WhatsApp-Style Top Header */}
+      {/* Clean WhatsApp-Style Top Header */}
       <header className="chat-header">
         <div className="chat-header-left">
           <button
             type="button"
-            className="icon-btn"
+            className="chat-nav-back"
             aria-label="Back"
             onClick={onBack}
           >
-            <ArrowLeft size={18} />
+            <ChevronLeft size={21} strokeWidth={2.2} />
           </button>
 
           <img
@@ -121,7 +119,6 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
           <div className="chat-header-info">
             <div className="chat-header-name">
               <span>{partner.name}</span>
-              <span style={{ fontSize: 13 }}>{partner.flag}</span>
             </div>
             <div className="chat-header-status">
               <span className="online-dot" style={{ width: 7, height: 7 }} />
@@ -134,32 +131,33 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
           <button
             type="button"
             id="btn-chat-next"
-            className="next-pill-btn"
+            className="chat-header-icon"
+            aria-label="Next Stranger"
+            title="Next Stranger"
             onClick={onNextStranger}
           >
-            <SkipForward size={14} />
-            <span>Next</span>
+            <SkipForward size={18} strokeWidth={2} />
           </button>
 
           <button
             type="button"
             id="btn-chat-start-call"
-            className="icon-btn"
+            className="chat-header-icon"
             aria-label="Voice Call"
-            title={isOnCallInBackground ? 'Return to Voice Call' : 'Start Voice Call'}
+            title={isOnCallInBackground ? 'Return to Voice Call' : 'Voice Call'}
             onClick={isOnCallInBackground ? onReturnToCall : onStartVoiceCall}
           >
-            <Phone size={17} />
+            <PhoneFilledIcon size={18} />
           </button>
 
           <div style={{ position: 'relative' }}>
             <button
               type="button"
-              className="icon-btn"
+              className="chat-header-icon"
               aria-label="Chat options"
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              <MoreVertical size={17} />
+              <MoreVertical size={19} />
             </button>
 
             {menuOpen && (
@@ -167,7 +165,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
                 style={{
                   position: 'absolute',
                   right: 0,
-                  top: 44,
+                  top: 42,
                   width: 196,
                   background: 'var(--bg-card-solid)',
                   border: '1px solid var(--border-subtle)',
@@ -209,7 +207,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
         </div>
       </header>
 
-      {/* Live "On call" Banner when call is running while chatting */}
+      {/* Live "On call" Return Banner */}
       {isOnCallInBackground && (
         <button
           type="button"
@@ -225,12 +223,8 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
         </button>
       )}
 
-      {/* Messages Feed */}
+      {/* Clean Messages Feed */}
       <div className="chat-messages">
-        <div className="chat-system-pill">
-          Connected with {partner.name} ({partner.country}) · End-to-end ephemeral chat
-        </div>
-
         {messages.map((msg) => {
           if (msg.sender === 'system') {
             return (
@@ -282,21 +276,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
         <div ref={endRef} />
       </div>
 
-      {/* Quick Conversation Icebreakers */}
-      <div className="icebreaker-bar" aria-label="Conversation starters">
-        {ICEBREAKERS.map((prompt) => (
-          <button
-            key={prompt}
-            type="button"
-            className="icebreaker-chip"
-            onClick={() => onSendMessage(prompt)}
-          >
-            {prompt}
-          </button>
-        ))}
-      </div>
-
-      {/* Message Composer */}
+      {/* Whisper-Clean Floating Message Composer (matches pasted.png & pasted_2.png) */}
       <div className="chat-composer-wrap">
         {showEmoji && (
           <div className="emoji-tray">
@@ -320,7 +300,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
             aria-label="Emoji"
             onClick={() => setShowEmoji((v) => !v)}
           >
-            <Smile size={20} />
+            <Smile size={20} strokeWidth={1.8} />
           </button>
 
           <input
@@ -335,32 +315,20 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
             type="button"
             className="composer-icon-btn"
             aria-label="Share photo"
-            title="Share photo preview"
+            title="Share photo"
             onClick={onSendDemoPhoto}
           >
-            <ImageIcon size={19} />
+            <Paperclip size={18} strokeWidth={1.9} />
           </button>
 
-          {draft.trim() ? (
-            <button
-              type="submit"
-              id="btn-send-message"
-              className="send-circle-btn"
-              aria-label="Send message"
-            >
-              <Send size={17} />
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="send-circle-btn"
-              aria-label="Start Voice Call"
-              title="Switch to Voice Call"
-              onClick={onStartVoiceCall}
-            >
-              <Mic size={18} />
-            </button>
-          )}
+          <button
+            type="submit"
+            id="btn-send-message"
+            className="send-circle-btn"
+            aria-label="Send message"
+          >
+            <SendFilledIcon size={17} />
+          </button>
         </form>
       </div>
     </div>

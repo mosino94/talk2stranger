@@ -915,42 +915,34 @@ export const App: React.FC = () => {
           </nav>
         </div>
 
-        {/* Bottom Sunset Pier Mini-Card */}
-        <div className="rail-promo-card">
+        {/* Edge-to-Edge Blended Sunset Pier Footer (exact pasted_2.png bottom-right) */}
+        <div
+          className="rail-sunset-bleed"
+          role="button"
+          tabIndex={0}
+          onClick={() => beginMatching(selectedMode, 1)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') beginMatching(selectedMode, 1);
+          }}
+          title="Find a Stranger"
+        >
           <img
             src={APP_IMAGES.heroPc}
             alt=""
-            className="rail-promo-bg"
+            className="rail-sunset-img"
           />
-          <div className="rail-promo-overlay" />
-          <div className="rail-promo-content">
-            <div className="rail-promo-title">
+          <div className="rail-sunset-fade" />
+          <div className="rail-sunset-copy">
+            <div className="rail-sunset-title">
               Meet a Stranger
               <br />
               Anytime. ♡
             </div>
-            <p className="rail-promo-sub">
-              {wsConnected ? 'Live server connected · ' : ''}
-              Voice call or chat — one click away.
+            <p className="rail-sunset-sub">
+              Voice call or chat —
+              <br />
+              just one click away.
             </p>
-          </div>
-          <div className="rail-promo-actions">
-            <button
-              type="button"
-              className="rail-mini-btn"
-              onClick={() => beginMatching('voice', 1)}
-            >
-              <Phone size={13} />
-              <span>Call</span>
-            </button>
-            <button
-              type="button"
-              className="rail-mini-btn rail-mini-btn--dark"
-              onClick={() => beginMatching('chat', 1)}
-            >
-              <MessageCircle size={13} />
-              <span>Chat</span>
-            </button>
           </div>
         </div>
       </aside>
@@ -967,54 +959,42 @@ export const App: React.FC = () => {
             <header className="panel-header">
               <div className="panel-header-left">
                 <h2 className="panel-title">Chats</h2>
-                <span className="mini-online-pill" title={wsConnected ? 'Real-time engine online' : 'Connecting...'}>
-                  <span className="online-dot" />
-                  {onlineCount.toLocaleString()}
-                </span>
               </div>
-              <div style={{ display: 'flex', gap: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <button
                   type="button"
-                  className="icon-btn"
-                  aria-label="Toggle Theme"
-                  onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+                  id="btn-home-random-call"
+                  className="panel-bare-icon"
+                  aria-label="Random Voice Call"
+                  title="Random Voice Call"
+                  onClick={() => beginMatching('voice', 1)}
                 >
-                  {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                  <Phone size={17} />
                 </button>
                 <button
                   type="button"
-                  className="icon-btn"
+                  id="btn-home-random-chat"
+                  className="panel-bare-icon"
+                  aria-label="Random Text Chat"
+                  title="Random Text Chat"
+                  onClick={() => beginMatching('chat', 1)}
+                >
+                  <MessageCircle size={17} />
+                </button>
+                <button
+                  type="button"
+                  className="panel-bare-icon"
                   aria-label="Matching Filters"
+                  title="Interests & Language"
                   onClick={() => setShowPrefs(true)}
                 >
-                  <SlidersHorizontal size={16} />
+                  <SlidersHorizontal size={17} />
                 </button>
               </div>
             </header>
 
-            <div className="home-quick-match">
-              <button
-                type="button"
-                id="btn-home-random-call"
-                className="home-match-btn home-match-btn--voice"
-                onClick={() => beginMatching('voice', 1)}
-              >
-                <Phone size={15} />
-                <span>Random Call</span>
-              </button>
-              <button
-                type="button"
-                id="btn-home-random-chat"
-                className="home-match-btn home-match-btn--chat"
-                onClick={() => beginMatching('chat', 1)}
-              >
-                <MessageCircle size={15} />
-                <span>Random Chat</span>
-              </button>
-            </div>
-
             <div className="search-box">
-              <Search size={16} />
+              <Search size={15} />
               <input
                 type="text"
                 placeholder="Search here..."
@@ -1023,11 +1003,11 @@ export const App: React.FC = () => {
               />
             </div>
 
-            <div className="panel-scroll">
+            <div className="panel-scroll panel-scroll--seamless">
               {recentChatsList.map((row) => (
                 <div
                   key={row.user.id}
-                  className={`person-card ${
+                  className={`person-row-flat ${
                     sessionState !== 'idle' && activePartner.id === row.user.id
                       ? 'is-selected'
                       : ''
@@ -1049,7 +1029,6 @@ export const App: React.FC = () => {
                     <div className="person-meta">
                       <div className="person-name">
                         <span>{row.user.name}</span>
-                        <span style={{ fontSize: 13 }}>{row.user.flag}</span>
                       </div>
                       <div className="person-sub">{row.meta}</div>
                     </div>

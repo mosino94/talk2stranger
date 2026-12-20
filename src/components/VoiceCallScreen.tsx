@@ -1,24 +1,25 @@
 import React, { useState } from 'react';
 import {
-  AlertOctagon,
-  ArrowLeft,
+  ChevronLeft,
   ChevronRight,
   MessageCircle,
-  Mic,
-  MicOff,
   MoreVertical,
-  PhoneOff,
   ShieldAlert,
-  SkipForward,
   User,
   UserPlus,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import type { StrangerProfile, ThemeMode } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
 import { BrandLogo } from './BrandLogo';
 import { SmoothVoiceWave } from './SmoothVoiceWave';
+import {
+  MicFilledIcon,
+  MicOffFilledIcon,
+  NextFilledIcon,
+  PhoneHangupFilledIcon,
+  ReportFilledIcon,
+  SpeakerFilledIcon,
+} from './NativeIcons';
 
 interface VoiceCallScreenProps {
   partner: StrangerProfile;
@@ -63,8 +64,11 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
   const [sheetOpen, setSheetOpen] = useState(false);
 
   return (
-    <div className="call-stage" id="voice-call-screen">
-      {/* Sunset / Night Lakeside Backdrop */}
+    <div
+      className={`call-stage ${theme === 'dark' ? 'call-stage--dark' : 'call-stage--light'}`}
+      id="voice-call-screen"
+    >
+      {/* Crisp Unblurred Golden Sunset Lake (Light) / Serene Night Lake (Dark) */}
       <img
         src={theme === 'dark' ? APP_IMAGES.lakeDark : APP_IMAGES.lakeLight}
         alt=""
@@ -72,26 +76,20 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
       />
       <div className="call-scrim" />
 
-      {/* Top Bar */}
+      {/* Minimal Top Bar matching pasted.png & pasted_2.png */}
       <header className="call-topbar">
         <button
           type="button"
           className="call-icon-btn"
-          aria-label="Minimize to Chat"
-          title="Keep On call and open Chat"
+          aria-label="Open Text Chat while On call"
+          title="Open Chat (Stay On call)"
           onClick={onSwitchToChat}
         >
-          <ArrowLeft size={19} strokeWidth={1.8} />
+          <ChevronLeft size={20} strokeWidth={2.2} />
         </button>
 
-        <div className="call-status-header">
-          <div className="oncall-pill" id="on-call-status-badge">
-            <span className="oncall-dot" />
-            <span>On call</span>
-          </div>
-          <span className="call-timer-top">
-            <BrandLogo greenWave />
-          </span>
+        <div className="call-brand-center">
+          <BrandLogo greenWave />
         </div>
 
         <button
@@ -101,16 +99,16 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
           aria-label="Call options"
           onClick={() => setSheetOpen(true)}
         >
-          <MoreVertical size={19} strokeWidth={1.8} />
+          <MoreVertical size={19} strokeWidth={2} />
         </button>
       </header>
 
-      {/* Center Caller Portrait & Connected Info */}
+      {/* Pure Editorial Caller Focus (exact pasted.png + pasted_5.png harmony) */}
       <section className="call-center">
         <div className={`call-avatar-halo ${muted ? 'is-muted' : ''}`}>
           {anonymousAvatarMode ? (
             <div className="call-avatar-anon">
-              <User size={60} strokeWidth={1.4} />
+              <User size={62} strokeWidth={1.5} />
             </div>
           ) : (
             <img
@@ -121,16 +119,18 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
           )}
         </div>
 
-        <span className="call-connected-label">Connected · On call with</span>
+        <div className="call-online-status" id="on-call-status-badge">
+          <span className="oncall-dot" />
+          <span>On call</span>
+        </div>
+
         <h2 className="call-partner-name">
           {anonymousAvatarMode ? partner.anonymousLabel : partner.name}
         </h2>
 
-        <div className="call-country-badge">
+        <div className="call-country-line">
           <span>{partner.flag}</span>
           <span>{partner.country}</span>
-          <span style={{ opacity: 0.55 }}>·</span>
-          <span>HD Audio</span>
         </div>
 
         <div className="call-big-timer" id="call-duration-timer">
@@ -138,42 +138,8 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
         </div>
       </section>
 
-      {/* Smooth Continuous Glowing Audio Waveform (matches pasted.png & pasted_2.png) */}
-      <SmoothVoiceWave muted={muted} />
-
-      {/* Bottom Controls: Quick Pills + 4 Main Circular Buttons (Mute, End, Next, Report) */}
+      {/* Bottom Controls: 4 Filled-Icon Circular Buttons + Luminous Sine Wave */}
       <footer className="call-controls-area">
-        <div className="call-secondary-pills">
-          <button
-            type="button"
-            className={`call-mini-pill ${speakerOn ? 'is-active' : ''}`}
-            onClick={onToggleSpeaker}
-          >
-            {speakerOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            <span>{speakerOn ? 'Speaker On' : 'Speaker'}</span>
-          </button>
-
-          <button
-            type="button"
-            id="btn-call-to-chat"
-            className="call-mini-pill"
-            onClick={onSwitchToChat}
-          >
-            <MessageCircle size={14} />
-            <span>Chat</span>
-          </button>
-
-          <button
-            type="button"
-            className={`call-mini-pill ${friendRequested ? 'is-active' : ''}`}
-            onClick={onAddFriend}
-            disabled={friendRequested}
-          >
-            <UserPlus size={14} />
-            <span>{friendRequested ? 'Request Sent' : 'Add Friend'}</span>
-          </button>
-        </div>
-
         <div className="call-primary-grid">
           <div className="call-ctrl-item">
             <button
@@ -183,7 +149,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               aria-label={muted ? 'Unmute' : 'Mute'}
               onClick={onToggleMute}
             >
-              {muted ? <MicOff size={23} /> : <Mic size={23} />}
+              {muted ? <MicOffFilledIcon size={23} /> : <MicFilledIcon size={23} />}
             </button>
             <span>{muted ? 'Muted' : 'Mute'}</span>
           </div>
@@ -196,7 +162,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               aria-label="End Call"
               onClick={onEndCall}
             >
-              <PhoneOff size={24} />
+              <PhoneHangupFilledIcon size={25} />
             </button>
             <span>End</span>
           </div>
@@ -205,11 +171,11 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
             <button
               type="button"
               id="btn-call-next"
-              className="call-ctrl-circle call-ctrl-circle--next"
+              className="call-ctrl-circle"
               aria-label="Next Stranger"
               onClick={onNextStranger}
             >
-              <SkipForward size={23} />
+              <NextFilledIcon size={22} />
             </button>
             <span>Next</span>
           </div>
@@ -218,18 +184,20 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
             <button
               type="button"
               id="btn-call-report"
-              className="call-ctrl-circle call-ctrl-circle--report"
+              className="call-ctrl-circle"
               aria-label="Report User"
               onClick={onOpenReport}
             >
-              <AlertOctagon size={23} />
+              <ReportFilledIcon size={22} />
             </button>
             <span>Report</span>
           </div>
         </div>
+
+        <SmoothVoiceWave muted={muted} />
       </footer>
 
-      {/* Call Options Bottom Sheet (matches pasted.png & pasted_2.png) */}
+      {/* Call Options Bottom Sheet (exact match to pasted.png & pasted_2.png) */}
       {sheetOpen && (
         <div
           className="sheet-backdrop"
@@ -250,7 +218,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               onClick={onToggleMute}
             >
               <span className="sheet-row-left">
-                {muted ? <MicOff size={20} /> : <Mic size={20} />}
+                {muted ? <MicOffFilledIcon size={19} /> : <MicFilledIcon size={19} />}
                 <span>Mute / Unmute</span>
               </span>
               <span className={`toggle-switch ${!muted ? 'is-on' : ''}`} />
@@ -262,7 +230,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               onClick={onToggleSpeaker}
             >
               <span className="sheet-row-left">
-                <Volume2 size={20} />
+                <SpeakerFilledIcon size={19} />
                 <span>Speaker On / Off</span>
               </span>
               <span className={`toggle-switch ${speakerOn ? 'is-on' : ''}`} />
@@ -270,6 +238,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
 
             <button
               type="button"
+              id="btn-call-to-chat"
               className="sheet-row"
               onClick={() => {
                 setSheetOpen(false);
@@ -277,10 +246,10 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               }}
             >
               <span className="sheet-row-left">
-                <MessageCircle size={20} />
+                <MessageCircle size={19} />
                 <span>Open Text Chat (Stay On call)</span>
               </span>
-              <ChevronRight size={18} opacity={0.6} />
+              <ChevronRight size={18} opacity={0.55} />
             </button>
 
             <button
@@ -292,12 +261,12 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               }}
             >
               <span className="sheet-row-left">
-                <UserPlus size={20} />
+                <UserPlus size={19} />
                 <span>
                   {friendRequested ? 'Friend Request Sent' : 'Send Friend Request'}
                 </span>
               </span>
-              <ChevronRight size={18} opacity={0.6} />
+              <ChevronRight size={18} opacity={0.55} />
             </button>
 
             <button
@@ -309,10 +278,10 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               }}
             >
               <span className="sheet-row-left">
-                <ShieldAlert size={20} />
+                <ShieldAlert size={19} />
                 <span>Report User</span>
               </span>
-              <ChevronRight size={18} opacity={0.7} />
+              <ChevronRight size={18} opacity={0.65} />
             </button>
 
             <button
@@ -324,7 +293,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               }}
             >
               <span className="sheet-row-left">
-                <PhoneOff size={20} />
+                <PhoneHangupFilledIcon size={19} />
                 <span>End Call</span>
               </span>
             </button>
