@@ -1,0 +1,75 @@
+:root {
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Light Warm Sunset Palette (Refined Luxury Editorial) */
+  --bg-app: #f6efe6;
+  --bg-surface: #fcf9f4;
+  --bg-surface-muted: #efe6da;
+  --bg-card: rgba(252, 249, 244, 0.86);
+  --bg-card-solid: #fcf9f4;
+  --bg-glass: rgba(252, 249, 244, 0.68);
+  --bg-glass-strong: rgba(252, 249, 244, 0.94);
+  --bg-input: #ffffff;
+  --border-subtle: rgba(108, 86, 62, 0.11);
+  --border-strong: rgba(108, 86, 62, 0.2);
+
+  --text-primary: #1a1d21;
+  --text-secondary: #565048;
+  --text-muted: #887f74;
+  --text-on-dark: #ffffff;
+
+  --brand-green: #328a52;
+  --brand-green-hover: #287444;
+  --brand-green-soft: rgba(50, 138, 82, 0.11);
+  --brand-green-glow: rgba(110, 231, 154, 0.52);
+  --brand-terracotta: #be6336;
+  --brand-peach: #e97d41;
+  --brand-coral: #dc3a35;
+  --brand-coral-hover: #c02e29;
+  --brand-obsidian: #1c2028;
+
+  --bubble-in: #fbf8f2;
+  --bubble-out: #d6e9c4;
+  --bubble-out-text: #1c2618;
+
+  --shadow-soft: 0 4px 18px rgba(42, 30, 16, 0.055);
+  --shadow-card: 0 10px 30px rgba(42, 30, 16, 0.09);
+  --shadow-sheet: 0 -10px 40px rgba(24, 18, 12, 0.2);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+}
+
+[data-theme='dark'] {
+  --bg-app: #0f1311;
+  --bg-surface: #161b18;
+  --bg-surface-muted: #1d2320;
+  --bg-card: rgba(24, 29, 26, 0.84);
+  --bg-card-solid: #181e1b;
+  --bg-glass: rgba(20, 25, 22, 0.72);
+  --bg-glass-strong: rgba(19, 24, 21, 0.95);
+  --bg-input: #202723;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #f1f4f2;
+  --text-secondary: #b1bcb6;
+  --text-muted: #79857e;
+
+  --brand-green: #38b764;
+  --brand-green-hover: #2fa156;
+  --brand-green-soft: rgba(56, 183, 100, 0.14);
+  --brand-green-glow: rgba(94, 234, 146, 0.5);
+
+  --bubble-in: #202723;
+  --bubble-out: #1f4732;
+  --bubble-out-text: #ebf7ef;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -12px 44px rgba(0, 0, 0, 0.55);
+}
