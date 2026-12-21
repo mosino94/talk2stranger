@@ -84,3 +84,40 @@ export const SendFilledIcon: React.FC<IconProps> = ({ size = 17, className }) =>
     <path d="M21.4 3.1a.85.85 0 0 0-.9-.12L3.1 10.6a.85.85 0 0 0 .06 1.58l6.68 2.42 2.42 6.68a.85.85 0 0 0 1.58.06l7.62-17.4a.85.85 0 0 0-.06-.84ZM10.4 13.5l6.85-6.85-5.32 8.38-.15-.15-1.38-1.38Z" />
   </svg>
 );
+
+/** Solid dual-person icon matching active Friends tab in pasted.png & Searching radar core in pasted_4.png */
+export const FriendsFilledIcon: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <circle cx="9.2" cy="8.2" r="3.6" />
+    <path d="M2.6 19.2c0-3.15 2.95-5.5 6.6-5.5s6.6 2.35 6.6 5.5c0 .44-.36.8-.8.8H3.4a.8.8 0 0 1-.8-.8Z" />
+    <circle cx="16.9" cy="9.4" r="2.6" />
+    <path d="M16.1 13.85c2.75.15 5.1 2.02 5.1 4.8 0 .39-.31.7-.7.7h-3.4c.12-.45.18-.92.18-1.42 0-1.64-.46-3.04-1.18-4.08Z" />
+  </svg>
+);
+
+/** Crisp 1.8px outline dual-person icon for inactive Friends tab */
+export const FriendsOutlineIcon: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="9.2" cy="8.2" r="3.2" />
+    <path d="M3.2 19.2c0-2.9 2.7-5.1 6-5.1s6 2.2 6 5.1" />
+    <circle cx="16.8" cy="9.4" r="2.3" />
+    <path d="M16.4 14.3c2.4.2 4.4 1.9 4.4 4.3" />
+  </svg>
+);
+
+/** Crisp 1.8px outline clock icon matching History tab in pasted.png */
+export const HistoryClockIcon: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="8.6" />
+    <path d="M12 7.5V12l3.1 2.1" />
+  </svg>
+);
+
+/** Crisp 1.8px outline gear icon matching Settings tab in pasted.png */
+export const SettingsGearIcon: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="3.1" />
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+  </svg>
+);
+

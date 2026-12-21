@@ -8,6 +8,7 @@ import {
   User,
   UserPlus,
   Volume2,
+  X,
 } from 'lucide-react';
 import type { StrangerProfile, ThemeMode } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
@@ -70,9 +71,9 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
       className={`call-stage ${theme === 'dark' ? 'call-stage--dark' : 'call-stage--light'}`}
       id="voice-call-screen"
     >
-      {/* Sunset / Night Lake Photography */}
+      {/* Sunset Lake Photography (kept with dark overlay in Dark Mode per pasted_2.png) */}
       <img
-        src={theme === 'dark' ? APP_IMAGES.lakeDark : APP_IMAGES.lakeLight}
+        src={APP_IMAGES.lakeLight}
         alt=""
         className="call-backdrop"
       />
@@ -201,7 +202,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
         <SmoothVoiceWave muted={muted} />
       </footer>
 
-      {/* Floating Rounded-24px Call Options Pop-up Card (1:1 match to pasted_2.png col 2 Light & Dark) */}
+      {/* Slide-Up Bottom Sheet: Call Options (1:1 match to pasted_2.png & pasted_3.png) */}
       {sheetOpen && (
         <div
           className="sheet-backdrop"
@@ -211,9 +212,21 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
           onClick={() => setSheetOpen(false)}
         >
           <div
-            className="call-options-floating-card"
+            className="call-options-sheet"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="sheet-grabber" aria-hidden="true" />
+            <div className="call-options-header">
+              <h3>Call Options</h3>
+              <button
+                type="button"
+                className="popup-close-btn"
+                aria-label="Close call options"
+                onClick={() => setSheetOpen(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
             <button
               type="button"
               className="popup-row"

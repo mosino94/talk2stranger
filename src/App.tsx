@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Bell,
   Clock,
-  Home,
-  MessageCircle,
+  Heart,
   Moon,
   Phone,
-  Search,
   Settings,
-  SlidersHorizontal,
   Sun,
   Users,
 } from 'lucide-react';
@@ -42,10 +40,13 @@ import {
 import { VoiceCallEngine } from './services/webrtc';
 import { BrandLogo } from './components/BrandLogo';
 import {
-  BotanicalSprigBottomRight,
-  BotanicalSprigTopRight,
-  WarmSandHillsFooter,
-} from './components/BotanicalDecor';
+  ChatBubbleFilledIcon,
+  FriendsFilledIcon,
+  FriendsOutlineIcon,
+  HistoryClockIcon,
+  PhoneFilledIcon,
+  SettingsGearIcon,
+} from './components/NativeIcons';
 import { LandingPage } from './components/LandingPage';
 import { InfoPageView, LandingMenuDrawer } from './components/InfoPages';
 import { SearchingScreen } from './components/SearchingScreen';
@@ -96,8 +97,7 @@ export const App: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const [theme, setTheme] = useState<ThemeMode>('light');
-  const [mainTab, setMainTab] = useState<MainTab>('home');
-  const [chatSearch, setChatSearch] = useState('');
+  const [mainTab, setMainTab] = useState<MainTab>('friends');
 
   // Landing consent & mode
   const [selectedMode, setSelectedMode] = useState<MatchMode>('voice');
@@ -518,7 +518,7 @@ export const App: React.FC = () => {
     voiceRef.current?.stop();
     setSelectedMode(mode);
     setView('app');
-    setMainTab('home');
+    setMainTab('friends');
     setSessionState('searching');
     setCallLiveInBackground(false);
     setFriendRequested(false);
@@ -728,15 +728,15 @@ export const App: React.FC = () => {
 
   const receivedCount = requests.filter((r) => r.direction === 'received').length;
   const isMobileFullStage = sessionState !== 'idle';
-
-  const recentChatsList = [
-    { user: friends[1] || INITIAL_FRIENDS[1], meta: 'Voice Call · 12 min', ago: '2m', unread: true },
-    { user: friends[0] || INITIAL_FRIENDS[0], meta: 'Text Chat · 8 min', ago: '10m', unread: false },
-    { user: friends[2] || INITIAL_FRIENDS[2], meta: 'Voice Call · 5 min', ago: '1h', unread: false },
-    { user: friends[3] || INITIAL_FRIENDS[3], meta: 'Text Chat · 7 min', ago: '2h', unread: false },
-  ].filter((c) =>
-    c.user.name.toLowerCase().includes(chatSearch.trim().toLowerCase())
-  );
+  const showMobileBottomNav = !isMobileFullStage || sessionState === 'searching';
+  const handleBottomTabClick = (tab: MainTab) => {
+    if (sessionState === 'searching') {
+      clearFallbackTimer();
+      clientRef.current?.send({ type: 'leave_queue' });
+      setSessionState('idle');
+    }
+    setMainTab(tab);
+  };
 
   // VIEW 1: LANDING PAGE
   if (view === 'landing') {
@@ -769,7 +769,7 @@ export const App: React.FC = () => {
           onStartTalking={() => beginMatching(selectedMode)}
           onOpenAppHome={() => {
             setView('app');
-            setMainTab('home');
+            setMainTab('friends');
             setSessionState('chatting');
             setActivePartner(INITIAL_FRIENDS[0]);
           }}
@@ -810,10 +810,31 @@ export const App: React.FC = () => {
     );
   }
 
-  // VIEW 3: INSIDE APP WORKSPACE
+  // VIEW 3: INSIDE APP WORKSPACE (4-column PC / Web View + native Mobile App)
   return (
     <div className="app-shell" id="app-shell">
-      {/* Desktop Left Dark Lakeside Navigation Rail */}
+      {/* Desktop Top Utility Strip (right-aligned bell + profile avatar on PC) */}
+      <div className="desktop-top-utils" aria-label="Account shortcuts">
+        <button
+          type="button"
+          className="desktop-util-btn"
+          aria-label="Friend requests"
+          onClick={() => {
+            setMainTab('friends');
+            if (sessionState === 'searching') setSessionState('idle');
+          }}
+        >
+          <Bell size={17} />
+          {receivedCount > 0 && <span className="desktop-util-dot" />}
+        </button>
+        <img
+          src={APP_IMAGES.avatar2}
+          alt="Your profile"
+          className="desktop-util-avatar"
+        />
+      </div>
+
+      {/* Desktop Left Navigation Rail (1:1 match to pasted_2.png PC View) */}
       <aside className="desktop-rail" aria-label="Main navigation">
         <div className="rail-top">
           <button
@@ -822,43 +843,32 @@ export const App: React.FC = () => {
             onClick={() => setView('landing')}
             title="Back to Landing Page"
           >
-            <BrandLogo greenWave stacked />
+            <BrandLogo greenWave />
           </button>
 
           <nav className="rail-nav">
             <button
               type="button"
-              id="rail-tab-home"
-              className={`rail-nav-btn ${mainTab === 'home' ? 'is-active' : ''}`}
-              onClick={() => setMainTab('home')}
-            >
-              <span className="rail-nav-left">
-                <Home size={18} />
-                <span>Home</span>
-              </span>
-              {callLiveInBackground && (
-                <span className="rail-live-dot" title="On call" />
-              )}
-            </button>
-
-            <button
-              type="button"
               id="rail-tab-friends"
-              className={`rail-nav-btn ${mainTab === 'friends' ? 'is-active' : ''}`}
-              onClick={() => setMainTab('friends')}
+              className={`rail-nav-btn ${mainTab === 'friends' || mainTab === 'home' ? 'is-active' : ''}`}
+              onClick={() => handleBottomTabClick('friends')}
             >
               <span className="rail-nav-left">
                 <Users size={18} />
                 <span>Friends</span>
               </span>
-              {receivedCount > 0 && <span className="rail-badge">{receivedCount}</span>}
+              {callLiveInBackground ? (
+                <span className="rail-live-dot" title="On call" />
+              ) : (
+                receivedCount > 0 && <span className="rail-badge">{receivedCount}</span>
+              )}
             </button>
 
             <button
               type="button"
               id="rail-tab-history"
               className={`rail-nav-btn ${mainTab === 'history' ? 'is-active' : ''}`}
-              onClick={() => setMainTab('history')}
+              onClick={() => handleBottomTabClick('history')}
             >
               <span className="rail-nav-left">
                 <Clock size={18} />
@@ -870,7 +880,7 @@ export const App: React.FC = () => {
               type="button"
               id="rail-tab-settings"
               className={`rail-nav-btn ${mainTab === 'settings' ? 'is-active' : ''}`}
-              onClick={() => setMainTab('settings')}
+              onClick={() => handleBottomTabClick('settings')}
             >
               <span className="rail-nav-left">
                 <Settings size={18} />
@@ -886,209 +896,130 @@ export const App: React.FC = () => {
             >
               <span className="rail-nav-left">
                 {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-                <span>{theme === 'dark' ? 'Light Sunset' : 'Night Lake'}</span>
+                <span>{theme === 'dark' ? 'Light Sunset' : 'Dark Mode'}</span>
               </span>
             </button>
           </nav>
         </div>
 
-        {/* Edge-to-Edge Blended Sunset Pier Footer (exact pasted_2.png bottom-right) */}
-        <div
-          className="rail-sunset-bleed"
-          role="button"
-          tabIndex={0}
+        {/* Sleek Dark-Emerald Promo Card (exact pasted_2.png bottom-left) */}
+        <button
+          type="button"
+          className="rail-promo-card"
           onClick={() => beginMatching(selectedMode, 1)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') beginMatching(selectedMode, 1);
-          }}
-          title="Find a Stranger"
+          title="Find a Random Stranger"
         >
-          <img
-            src={APP_IMAGES.heroPc}
-            alt=""
-            className="rail-sunset-img"
-          />
-          <div className="rail-sunset-fade" />
-          <div className="rail-sunset-copy">
-            <div className="rail-sunset-title">
-              Meet a Stranger
-              <br />
-              Anytime. ♡
-            </div>
-            <p className="rail-sunset-sub">
-              Voice call or chat —
-              <br />
-              just one click away.
-            </p>
-          </div>
-        </div>
+          <span className="rail-promo-heart" aria-hidden="true">
+            <Heart size={20} strokeWidth={2} />
+          </span>
+          <span className="rail-promo-title">
+            Meet new people.
+            <br />
+            Talk freely.
+          </span>
+          <svg
+            className="rail-promo-wave"
+            viewBox="0 0 220 44"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0,28 C38,4 72,42 110,20 C148,0 182,36 220,16"
+              fill="none"
+              stroke="rgba(34,197,94,0.8)"
+              strokeWidth="1.8"
+            />
+            <path
+              d="M0,34 C46,16 86,44 128,26 C168,8 194,38 220,24"
+              fill="none"
+              stroke="rgba(74,222,128,0.4)"
+              strokeWidth="1.2"
+            />
+          </svg>
+        </button>
       </aside>
 
-      {/* Middle Panel Column */}
+      {/* Middle Panel Column (Sunset Lake Wallpaper + Light/Dark Scrim) */}
       <section
         className={`list-column ${isMobileFullStage ? 'mobile-hidden' : ''}`}
       >
-        <BotanicalSprigTopRight />
-        <BotanicalSprigBottomRight />
-        <WarmSandHillsFooter />
+        <img
+          src={APP_IMAGES.lakeLight}
+          alt=""
+          className="list-column-wallpaper"
+        />
+        <div className="list-column-scrim" aria-hidden="true" />
 
-        {mainTab === 'home' && (
-          <>
-            <header className="panel-header">
-              <div className="panel-header-left">
-                <h2 className="panel-title">Chats</h2>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <button
-                  type="button"
-                  id="btn-home-random-call"
-                  className="panel-bare-icon"
-                  aria-label="Random Voice Call"
-                  title="Random Voice Call"
-                  onClick={() => beginMatching('voice', 1)}
-                >
-                  <Phone size={17} />
-                </button>
-                <button
-                  type="button"
-                  id="btn-home-random-chat"
-                  className="panel-bare-icon"
-                  aria-label="Random Text Chat"
-                  title="Random Text Chat"
-                  onClick={() => beginMatching('chat', 1)}
-                >
-                  <MessageCircle size={17} />
-                </button>
-                <button
-                  type="button"
-                  className="panel-bare-icon"
-                  aria-label="Matching Filters"
-                  title="Interests & Language"
-                  onClick={() => setShowPrefs(true)}
-                >
-                  <SlidersHorizontal size={17} />
-                </button>
-              </div>
-            </header>
-
-            <div className="search-box">
-              <Search size={15} />
-              <input
-                type="text"
-                placeholder="Search here..."
-                value={chatSearch}
-                onChange={(e) => setChatSearch(e.target.value)}
-              />
-            </div>
-
-            <div className="panel-scroll panel-scroll--seamless">
-              {recentChatsList.map((row) => (
-                <div
-                  key={row.user.id}
-                  className={`person-row-flat ${
-                    sessionState !== 'idle' && activePartner.id === row.user.id
-                      ? 'is-selected'
-                      : ''
-                  }`}
-                >
-                  <button
-                    type="button"
-                    className="person-main"
-                    onClick={() => handleOpenFriendChat(row.user)}
-                  >
-                    <div className="avatar-wrap">
-                      <img
-                        src={row.user.avatar}
-                        alt={row.user.name}
-                        className="avatar-img"
-                      />
-                      {row.user.online && <span className="avatar-status-dot" />}
-                    </div>
-                    <div className="person-meta">
-                      <div className="person-name">
-                        <span>{row.user.name}</span>
-                      </div>
-                      <div className="person-sub">{row.meta}</div>
-                    </div>
-                  </button>
-
-                  <div className="chat-row-trailing">
-                    <span className="chat-row-time">{row.ago}</span>
-                    {row.unread && <span className="chat-unread-dot" />}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
-        {mainTab === 'friends' && (
-          <FriendsView
-            friends={friends}
-            requests={requests}
-            activePartnerId={sessionState !== 'idle' ? activePartner.id : undefined}
-            onCallFriend={handleOpenFriendCall}
-            onChatFriend={handleOpenFriendChat}
-            onAcceptRequest={(reqId) => {
-              const found = requests.find((r) => r.id === reqId);
-              if (found) {
-                setFriends((prev) => [found.user, ...prev]);
+        <div className="list-column-content">
+          {(mainTab === 'friends' || mainTab === 'home') && (
+            <FriendsView
+              friends={friends}
+              requests={requests}
+              activePartnerId={sessionState !== 'idle' ? activePartner.id : undefined}
+              onCallFriend={handleOpenFriendCall}
+              onChatFriend={handleOpenFriendChat}
+              onAcceptRequest={(reqId) => {
+                const found = requests.find((r) => r.id === reqId);
+                if (found) {
+                  setFriends((prev) => [found.user, ...prev]);
+                  setRequests((prev) => prev.filter((r) => r.id !== reqId));
+                  showToast(`${found.user.name} added to your Friends!`);
+                }
+              }}
+              onDeclineRequest={(reqId) => {
                 setRequests((prev) => prev.filter((r) => r.id !== reqId));
-                showToast(`${found.user.name} added to your Friends!`);
-              }
-            }}
-            onDeclineRequest={(reqId) => {
-              setRequests((prev) => prev.filter((r) => r.id !== reqId));
-              showToast('Friend request declined');
-            }}
-            onCancelSentRequest={(reqId) => {
-              setRequests((prev) => prev.filter((r) => r.id !== reqId));
-              showToast('Friend request canceled');
-            }}
-            onQuickMatch={() => beginMatching(selectedMode, 1)}
-          />
-        )}
+                showToast('Friend request declined');
+              }}
+              onCancelSentRequest={(reqId) => {
+                setRequests((prev) => prev.filter((r) => r.id !== reqId));
+                showToast('Friend request canceled');
+              }}
+              onQuickMatch={(mode) => beginMatching(mode || selectedMode, 1)}
+            />
+          )}
 
-        {mainTab === 'history' && (
-          <HistoryView
-            history={history}
-            onCallUser={handleOpenFriendCall}
-            onChatUser={handleOpenFriendChat}
-          />
-        )}
+          {mainTab === 'history' && (
+            <HistoryView
+              history={history}
+              onCallUser={handleOpenFriendCall}
+              onChatUser={handleOpenFriendChat}
+            />
+          )}
 
-        {mainTab === 'settings' && (
-          <SettingsView
-            theme={theme}
-            prefs={prefs}
-            blockedCount={blockedCount}
-            onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-            onUpdatePrefs={(patch) => setPrefs((prev) => ({ ...prev, ...patch }))}
-            onOpenRules={() => openInfoPage('safety')}
-            onReturnLanding={() => {
-              clearFallbackTimer();
-              voiceRef.current?.stop();
-              clientRef.current?.send({ type: 'leave_queue' });
-              if (liveRoomRef.current) {
-                clientRef.current?.send({ type: 'end_session', roomId: liveRoomRef.current });
-                setLiveRoomId(null);
-              }
-              setCallLiveInBackground(false);
-              setSessionState('idle');
-              setView('landing');
-            }}
-            onToast={showToast}
-          />
-        )}
+          {mainTab === 'settings' && (
+            <SettingsView
+              theme={theme}
+              prefs={prefs}
+              blockedCount={blockedCount}
+              onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+              onUpdatePrefs={(patch) => setPrefs((prev) => ({ ...prev, ...patch }))}
+              onOpenRules={() => openInfoPage('safety')}
+              onReturnLanding={() => {
+                clearFallbackTimer();
+                voiceRef.current?.stop();
+                clientRef.current?.send({ type: 'leave_queue' });
+                if (liveRoomRef.current) {
+                  clientRef.current?.send({ type: 'end_session', roomId: liveRoomRef.current });
+                  setLiveRoomId(null);
+                }
+                setCallLiveInBackground(false);
+                setSessionState('idle');
+                setView('landing');
+              }}
+              onToast={showToast}
+            />
+          )}
+        </div>
       </section>
 
-      {/* Right Main Interactive Stage */}
+      {/* Main Interactive Stage */}
       <main
         className={`stage-column ${!isMobileFullStage ? 'mobile-hidden' : ''}`}
       >
         {sessionState === 'searching' && (
           <SearchingScreen
             mode={selectedMode}
+            theme={theme}
             prefs={prefs}
             queueHint={queueHint}
             showDemoFallback={showDemoFallback}
@@ -1099,6 +1030,12 @@ export const App: React.FC = () => {
               setSessionState('idle');
             }}
             onOpenPrefs={() => setShowPrefs(true)}
+            onOpenSettings={() => {
+              clearFallbackTimer();
+              clientRef.current?.send({ type: 'leave_queue' });
+              setSessionState('idle');
+              setMainTab('settings');
+            }}
           />
         )}
 
@@ -1158,17 +1095,17 @@ export const App: React.FC = () => {
         {sessionState === 'idle' && (
           <div className="idle-stage">
             <img
-              src={theme === 'dark' ? APP_IMAGES.lakeDark : APP_IMAGES.lakeLight}
+              src={APP_IMAGES.lakeLight}
               alt=""
               className="chat-wallpaper"
-              style={{ opacity: 0.6 }}
             />
+            <div className="chat-wallpaper-fade" aria-hidden="true" />
             <div className="idle-stage-card">
               <BrandLogo greenWave />
               <h2 className="idle-stage-title">Ready for a great conversation?</h2>
               <p className="idle-stage-sub">
                 Start an instant encrypted voice call or text chat with someone new
-                worldwide, or select a conversation from the left panel.
+                worldwide, or select a friend from the panel.
               </p>
               <div className="idle-cta-row">
                 <button
@@ -1192,43 +1129,116 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Mobile Phone-App Bottom Navigation */}
-      {!isMobileFullStage && (
+      {/* Desktop Right Profile & Quick Actions Panel (PC / Web View per pasted_2.png) */}
+      <aside className="profile-column" aria-label="Partner profile">
+        <div className="profile-col-header">Profile</div>
+
+        <div className="profile-card-main">
+          <div className="profile-avatar-ring">
+            <img
+              src={activePartner.avatar}
+              alt={activePartner.name}
+              className="profile-avatar-img"
+            />
+          </div>
+          <h3 className="profile-name">{activePartner.name}</h3>
+          <div className="profile-status">
+            <span className="online-dot" style={{ width: 7, height: 7 }} />
+            <span>{callLiveInBackground ? 'On call' : 'Online'}</span>
+          </div>
+        </div>
+
+        <div className="profile-about">
+          <div className="profile-section-label">About Me</div>
+          <p className="profile-about-text">
+            {activePartner.country ? `${activePartner.flag} ${activePartner.country} · ` : ''}
+            Just here to chat! 😊
+          </p>
+          {activePartner.interests.length > 0 && (
+            <div className="profile-interest-row">
+              {activePartner.interests.slice(0, 3).map((tag) => (
+                <span key={tag} className="profile-interest-pill">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="profile-quick-actions">
+          <div className="profile-section-label">Quick Actions</div>
+          <div className="profile-action-grid">
+            <button
+              type="button"
+              className="profile-action-btn"
+              onClick={() => handleOpenFriendCall(activePartner)}
+            >
+              <PhoneFilledIcon size={17} />
+              <span>Voice Call</span>
+            </button>
+            <button
+              type="button"
+              className="profile-action-btn profile-action-btn--green"
+              onClick={() => handleOpenFriendChat(activePartner)}
+            >
+              <ChatBubbleFilledIcon size={18} />
+              <span>Text Chat</span>
+            </button>
+          </div>
+          <button
+            type="button"
+            className="btn-green-pill profile-random-cta"
+            onClick={() => beginMatching(selectedMode, 1)}
+          >
+            Find Random Stranger
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile Floating 3-Tab Pill Bottom Navigation (1:1 match to pasted.png & pasted_4.png) */}
+      {showMobileBottomNav && (
         <nav className="mobile-bottom-nav" aria-label="Bottom navigation">
           <button
             type="button"
-            className={`bottom-nav-btn ${mainTab === 'home' ? 'is-active' : ''}`}
-            onClick={() => setMainTab('home')}
+            id="bottom-tab-friends"
+            className={`bottom-nav-btn ${mainTab === 'friends' || mainTab === 'home' ? 'is-active' : ''}`}
+            onClick={() => handleBottomTabClick('friends')}
           >
-            <Home size={20} />
-            <span>Home</span>
-          </button>
-
-          <button
-            type="button"
-            className={`bottom-nav-btn ${mainTab === 'friends' ? 'is-active' : ''}`}
-            onClick={() => setMainTab('friends')}
-          >
-            <Users size={20} />
+            {mainTab === 'friends' || mainTab === 'home' ? (
+              <FriendsFilledIcon size={25} />
+            ) : (
+              <FriendsOutlineIcon size={25} />
+            )}
             <span>Friends</span>
+            {(mainTab === 'friends' || mainTab === 'home') && (
+              <span className="bottom-nav-indicator" aria-hidden="true" />
+            )}
           </button>
 
           <button
             type="button"
+            id="bottom-tab-history"
             className={`bottom-nav-btn ${mainTab === 'history' ? 'is-active' : ''}`}
-            onClick={() => setMainTab('history')}
+            onClick={() => handleBottomTabClick('history')}
           >
-            <Clock size={20} />
+            <HistoryClockIcon size={24} />
             <span>History</span>
+            {mainTab === 'history' && (
+              <span className="bottom-nav-indicator" aria-hidden="true" />
+            )}
           </button>
 
           <button
             type="button"
+            id="bottom-tab-settings"
             className={`bottom-nav-btn ${mainTab === 'settings' ? 'is-active' : ''}`}
-            onClick={() => setMainTab('settings')}
+            onClick={() => handleBottomTabClick('settings')}
           >
-            <Settings size={20} />
+            <SettingsGearIcon size={24} />
             <span>Settings</span>
+            {mainTab === 'settings' && (
+              <span className="bottom-nav-indicator" aria-hidden="true" />
+            )}
           </button>
         </nav>
       )}

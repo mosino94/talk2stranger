@@ -11,10 +11,6 @@ import {
 import type { ChatMessage, StrangerProfile, ThemeMode } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
 import {
-  BotanicalSprigBottomRight,
-  BotanicalSprigTopRight,
-} from './BotanicalDecor';
-import {
   NextFilledIcon,
   PhoneFilledIcon,
   ReportBubbleFilledIcon,
@@ -97,16 +93,17 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
   };
 
   return (
-    <div className="chat-stage" id="chat-screen">
-      {/* Golden-Hour Sunset / Night Lake Horizon Backdrop + Watercolor Olive Sprigs (exact pasted_2.png bottom-right) */}
+    <div
+      className={`chat-stage ${theme === 'dark' ? 'chat-stage--dark' : 'chat-stage--light'}`}
+      id="chat-screen"
+    >
+      {/* Golden-Hour Sunset Lake Backdrop (gleams through dark overlay in Dark Mode) */}
       <img
-        src={theme === 'dark' ? APP_IMAGES.lakeDark : APP_IMAGES.lakeLight}
+        src={APP_IMAGES.lakeLight}
         alt=""
         className="chat-wallpaper"
       />
       <div className="chat-wallpaper-fade" aria-hidden="true" />
-      <BotanicalSprigTopRight />
-      <BotanicalSprigBottomRight />
 
       {/* Clean Native Top Header (exact pasted.png top-right & pasted_2.png bottom-right) */}
       <header className="chat-header">

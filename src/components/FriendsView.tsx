@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bell, Plus, Search, Users } from 'lucide-react';
+import { Bell, Phone, Plus, Search, Users } from 'lucide-react';
 import type { FriendRequestItem, StrangerProfile } from '../types/app';
 import { ChatBubbleFilledIcon, PhoneFilledIcon } from './NativeIcons';
 
@@ -12,7 +12,7 @@ interface FriendsViewProps {
   onAcceptRequest: (reqId: string) => void;
   onDeclineRequest: (reqId: string) => void;
   onCancelSentRequest: (reqId: string) => void;
-  onQuickMatch: () => void;
+  onQuickMatch: (mode?: 'voice' | 'chat') => void;
 }
 
 export const FriendsView: React.FC<FriendsViewProps> = ({
@@ -50,14 +50,15 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
         <button
           type="button"
           className="panel-bare-icon"
-          title={section === 'friends' ? 'Find New Stranger' : 'Back to Friends'}
+          title={section === 'friends' ? 'Find Random Stranger' : 'Back to Friends'}
+          aria-label={section === 'friends' ? 'Find Random Stranger' : 'Back to Friends'}
           onClick={
             section === 'friends'
-              ? onQuickMatch
+              ? () => onQuickMatch('voice')
               : () => setSection('friends')
           }
         >
-          {section === 'friends' ? <Plus size={21} /> : <Bell size={19} />}
+          {section === 'friends' ? <Plus size={22} /> : <Bell size={19} />}
         </button>
       </header>
 
@@ -75,7 +76,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
           className={`underline-tab ${section === 'requests' ? 'is-active' : ''}`}
           onClick={() => setSection('requests')}
         >
-          Requests ({received.length + sent.length})
+          Requests (Sent)
         </button>
       </div>
 
@@ -91,11 +92,11 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
             />
           </div>
 
-          <div className="panel-scroll panel-scroll--seamless">
+          <div className="panel-scroll panel-scroll--cards">
             {filteredFriends.map((friend) => (
               <div
                 key={friend.id}
-                className={`person-row-flat ${
+                className={`person-card ${
                   activePartnerId === friend.id ? 'is-selected' : ''
                 }`}
               >
@@ -142,7 +143,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     title="Voice Call"
                     onClick={() => onCallFriend(friend)}
                   >
-                    <PhoneFilledIcon size={18} />
+                    <PhoneFilledIcon size={17} />
                   </button>
                   <button
                     type="button"
@@ -156,28 +157,50 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 </div>
               </div>
             ))}
+
+            {/* Quick Random Stranger Launcher Card */}
+            <div className="quick-match-strip">
+              <button
+                type="button"
+                id="btn-home-random-call"
+                className="btn-green-pill quick-match-btn"
+                onClick={() => onQuickMatch('voice')}
+              >
+                <Phone size={15} />
+                <span>Random Call</span>
+              </button>
+              <button
+                type="button"
+                id="btn-home-random-chat"
+                className="btn-outline-pill quick-match-btn"
+                onClick={() => onQuickMatch('chat')}
+              >
+                <ChatBubbleFilledIcon size={15} />
+                <span>Random Chat</span>
+              </button>
+            </div>
           </div>
         </>
       ) : (
         <>
-          <div className="pill-tabs">
+          <div className="underline-tabs underline-tabs--sub">
             <button
               type="button"
-              className={`pill-tab ${reqSubTab === 'received' ? 'is-active' : ''}`}
+              className={`underline-tab ${reqSubTab === 'received' ? 'is-active' : ''}`}
               onClick={() => setReqSubTab('received')}
             >
               Received ({received.length})
             </button>
             <button
               type="button"
-              className={`pill-tab ${reqSubTab === 'sent' ? 'is-active' : ''}`}
+              className={`underline-tab ${reqSubTab === 'sent' ? 'is-active' : ''}`}
               onClick={() => setReqSubTab('sent')}
             >
               Sent ({sent.length})
             </button>
           </div>
 
-          <div className="panel-scroll">
+          <div className="panel-scroll panel-scroll--cards">
             {reqSubTab === 'received' ? (
               received.length === 0 ? (
                 <div className="chat-system-pill">No pending friend requests</div>
@@ -195,7 +218,6 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                       <div className="person-meta">
                         <div className="person-name">
                           <span>{req.user.name}</span>
-                          <span style={{ fontSize: 13 }}>{req.user.flag}</span>
                         </div>
                         <div className="person-sub">
                           Sent you a friend request · {req.timeAgo}
@@ -238,10 +260,9 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     <div className="person-meta">
                       <div className="person-name">
                         <span>{req.user.name}</span>
-                        <span style={{ fontSize: 13 }}>{req.user.flag}</span>
                       </div>
                       <div className="person-sub">
-                        You sent a request · {req.timeAgo}
+                        Request sent · {req.timeAgo}
                       </div>
                     </div>
                   </div>
@@ -252,7 +273,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                       className="btn-outline-pill"
                       onClick={() => onCancelSentRequest(req.id)}
                     >
-                      Cancel
+                      Cancel Request
                     </button>
                   </div>
                 </div>
