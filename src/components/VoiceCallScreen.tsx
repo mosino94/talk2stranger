@@ -1,28 +1,23 @@
 import React, { useState } from 'react';
 import {
+  AlertCircle,
   ChevronLeft,
   ChevronRight,
+  MessageSquare,
   Mic,
   MicOff,
   MoreVertical,
+  PhoneOff,
+  SkipForward,
   User,
   UserPlus,
   Volume2,
   X,
 } from 'lucide-react';
 import type { StrangerProfile, ThemeMode } from '../types/app';
-import { APP_IMAGES } from '../assets/images';
 import { BrandLogo } from './BrandLogo';
+import { CountryFlag } from './CountryFlag';
 import { SmoothVoiceWave } from './SmoothVoiceWave';
-import {
-  ChatBubbleFilledIcon,
-  MicFilledIcon,
-  MicOffFilledIcon,
-  NextFilledIcon,
-  PhoneHangupFilledIcon,
-  ReportBubbleFilledIcon,
-  ReportFilledIcon,
-} from './NativeIcons';
 
 interface VoiceCallScreenProps {
   partner: StrangerProfile;
@@ -68,250 +63,243 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
 
   return (
     <div
-      className={`call-stage ${theme === 'dark' ? 'call-stage--dark' : 'call-stage--light'}`}
+      className={`call-screen ${theme === 'dark' ? 'is-dark' : 'is-light'}`}
       id="voice-call-screen"
     >
-      {/* Sunset Lake Photography (kept with dark overlay in Dark Mode per pasted_2.png) */}
-      <img
-        src={APP_IMAGES.lakeLight}
-        alt=""
-        className="call-backdrop"
-      />
-      <div className="call-scrim" />
-
-      {/* Top Bar (1:1 match to pasted.png & pasted_2.png) */}
-      <header className="call-topbar">
+      {/* Top Bar */}
+      <header className="call-header">
         <button
           type="button"
-          className="call-icon-btn"
+          className="icon-btn-flat"
           aria-label="Open Text Chat while On call"
-          title="Open Chat (Stay On call)"
+          title="Open Text Chat"
           onClick={onSwitchToChat}
         >
-          <ChevronLeft size={20} strokeWidth={2.1} />
+          <ChevronLeft size={20} />
         </button>
 
-        <div className="call-brand-center">
-          <BrandLogo greenWave />
-        </div>
+        <BrandLogo greenWave />
 
         <button
           type="button"
           id="btn-call-options"
-          className="call-icon-btn"
+          className="icon-btn-flat"
           aria-label="Call options"
           onClick={() => setSheetOpen(true)}
         >
-          <MoreVertical size={19} strokeWidth={2} />
+          <MoreVertical size={19} />
         </button>
       </header>
 
-      {/* Center Caller Portrait with Double-Ring Mint Halo + Status + Name + Timer */}
-      <section className="call-center">
-        <div className={`call-avatar-halo ${muted ? 'is-muted' : ''}`}>
-          <div className="call-avatar-inner-ring">
-            {anonymousAvatarMode ? (
-              <div className="call-avatar-anon">
-                <User size={62} strokeWidth={1.6} />
-              </div>
-            ) : (
-              <img
-                src={partner.avatar}
-                alt={partner.name}
-                className="call-avatar-img"
-              />
-            )}
-          </div>
+      {/* Center Caller Portrait (exact pasted_2.png right + clean country flag) */}
+      <section className="call-body">
+        <div className={`call-avatar-frame ${muted ? 'is-muted' : ''}`}>
+          {anonymousAvatarMode ? (
+            <div className="call-avatar-anon">
+              <User size={54} strokeWidth={1.6} />
+            </div>
+          ) : (
+            <img
+              src={partner.avatar}
+              alt={partner.name}
+              className="call-avatar-photo"
+            />
+          )}
         </div>
 
-        <div className="call-online-status" id="on-call-status-badge">
-          <span className="oncall-dot" />
-          <span>On call</span>
-        </div>
-
-        <h2 className="call-partner-name">
+        <h2 className="call-name">
           {anonymousAvatarMode ? partner.anonymousLabel : partner.name}
         </h2>
 
-        <div className="call-country-line">
-          <span>{partner.flag}</span>
+        <div className="call-country-tag">
+          <CountryFlag country={partner.country} size="sm" />
           <span>{partner.country}</span>
         </div>
 
-        <div className="call-big-timer" id="call-duration-timer">
+        <div className="call-status-line" id="on-call-status-badge">
+          <span className="dot-online" />
+          <span>On call</span>
+        </div>
+
+        <div className="call-timer" id="call-duration-timer">
           {formatDuration(callSeconds)}
         </div>
       </section>
 
-      {/* Bottom Action Controls + Glowing Mint Sine Waveform */}
-      <footer className="call-controls-area">
-        <div className="call-primary-grid">
-          <div className="call-ctrl-item">
+      {/* Footer: Subtle Live Waveform + Speaker Chip + Harmonized 4 Controls (pasted_5.png) */}
+      <footer className="call-footer">
+        <div className="call-wave-wrap">
+          <SmoothVoiceWave muted={muted} />
+        </div>
+
+        <button
+          type="button"
+          id="btn-call-speaker-quick"
+          className={`call-speaker-chip ${speakerOn ? 'is-active' : ''}`}
+          onClick={onToggleSpeaker}
+        >
+          <Volume2 size={15} />
+          <span>{speakerOn ? 'Speaker On' : 'Speaker Off'}</span>
+        </button>
+
+        <div className="call-controls-row">
+          <div className="call-ctrl">
             <button
               type="button"
               id="btn-call-mute"
-              className={`call-ctrl-circle ${muted ? 'is-active' : ''}`}
+              className={`call-ctrl-btn ${muted ? 'is-active' : ''}`}
               aria-label={muted ? 'Unmute' : 'Mute'}
               onClick={onToggleMute}
             >
-              {muted ? <MicOffFilledIcon size={23} /> : <MicFilledIcon size={23} />}
+              {muted ? <MicOff size={20} /> : <Mic size={20} />}
             </button>
             <span>{muted ? 'Muted' : 'Mute'}</span>
           </div>
 
-          <div className="call-ctrl-item">
+          <div className="call-ctrl">
             <button
               type="button"
               id="btn-call-end"
-              className="call-ctrl-circle call-ctrl-circle--end"
+              className="call-ctrl-btn is-end"
               aria-label="End Call"
               onClick={onEndCall}
             >
-              <PhoneHangupFilledIcon size={26} />
+              <PhoneOff size={20} />
             </button>
-            <span>End Call</span>
+            <span>End</span>
           </div>
 
-          <div className="call-ctrl-item">
+          <div className="call-ctrl">
             <button
               type="button"
               id="btn-call-next"
-              className="call-ctrl-circle"
+              className="call-ctrl-btn"
               aria-label="Next Stranger"
               onClick={onNextStranger}
             >
-              <NextFilledIcon size={21} />
+              <SkipForward size={20} />
             </button>
             <span>Next</span>
           </div>
 
-          <div className="call-ctrl-item">
+          <div className="call-ctrl">
             <button
               type="button"
               id="btn-call-report"
-              className="call-ctrl-circle"
+              className="call-ctrl-btn"
               aria-label="Report User"
               onClick={onOpenReport}
             >
-              <ReportFilledIcon size={22} />
+              <AlertCircle size={20} />
             </button>
             <span>Report</span>
           </div>
         </div>
-
-        <SmoothVoiceWave muted={muted} />
       </footer>
 
-      {/* Slide-Up Bottom Sheet: Call Options (1:1 match to pasted_2.png & pasted_3.png) */}
+      {/* More Options Bottom Sheet (exact pasted_6.png) */}
       {sheetOpen && (
         <div
-          className="sheet-backdrop"
+          className="sheet-overlay"
           role="dialog"
           aria-modal="true"
           aria-label="Call options"
           onClick={() => setSheetOpen(false)}
         >
           <div
-            className="call-options-sheet"
+            className="sheet-panel call-options-sheet"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sheet-grabber" aria-hidden="true" />
-            <div className="call-options-header">
-              <h3>Call Options</h3>
+            <div className="sheet-handle" aria-hidden="true" />
+            <div className="sheet-head">
+              <h3 className="sheet-title">Call Options</h3>
               <button
                 type="button"
-                className="popup-close-btn"
+                className="icon-btn-flat"
                 aria-label="Close call options"
                 onClick={() => setSheetOpen(false)}
               >
                 <X size={18} />
               </button>
             </div>
-            <button
-              type="button"
-              className="popup-row"
-              onClick={onToggleMute}
-            >
-              <span className="popup-row-left">
-                {muted ? <MicOff size={20} strokeWidth={1.9} /> : <Mic size={20} strokeWidth={1.9} />}
-                <span>Mute / Unmute</span>
-              </span>
-              <span className={`toggle-switch ${!muted ? 'is-on' : ''}`} />
-            </button>
 
-            <button
-              type="button"
-              className="popup-row"
-              onClick={onToggleSpeaker}
-            >
-              <span className="popup-row-left">
-                <Volume2 size={20} strokeWidth={1.9} />
-                <span>Speaker On / Off</span>
-              </span>
-              <span className={`toggle-switch ${speakerOn ? 'is-on' : ''}`} />
-            </button>
-
-            <button
-              type="button"
-              id="btn-call-to-chat"
-              className="popup-row"
-              onClick={() => {
-                setSheetOpen(false);
-                onSwitchToChat();
-              }}
-            >
-              <span className="popup-row-left">
-                <ChatBubbleFilledIcon size={20} />
-                <span>Switch to Text Chat</span>
-              </span>
-              <ChevronRight size={18} strokeWidth={1.9} opacity={0.65} />
-            </button>
-
-            <button
-              type="button"
-              className="popup-row"
-              onClick={() => {
-                onAddFriend();
-                setSheetOpen(false);
-              }}
-            >
-              <span className="popup-row-left">
-                <UserPlus size={20} strokeWidth={1.9} />
-                <span>
-                  {friendRequested ? 'Friend Request Sent' : 'Add Friend'}
+            <div className="sheet-list-group">
+              <button type="button" className="sheet-list-row" onClick={onToggleMute}>
+                <span className="sheet-row-left">
+                  {muted ? <MicOff size={18} /> : <Mic size={18} />}
+                  <span>Mute / Unmute</span>
                 </span>
-              </span>
-              <ChevronRight size={18} strokeWidth={1.9} opacity={0.65} />
-            </button>
+                <span className={`toggle-switch ${!muted ? 'is-on' : ''}`} />
+              </button>
 
-            <button
-              type="button"
-              className="popup-row popup-row--danger"
-              onClick={() => {
-                setSheetOpen(false);
-                onOpenReport();
-              }}
-            >
-              <span className="popup-row-left">
-                <ReportBubbleFilledIcon size={20} />
-                <span>Report User</span>
-              </span>
-              <ChevronRight size={18} strokeWidth={1.9} opacity={0.75} />
-            </button>
+              <button type="button" className="sheet-list-row" onClick={onToggleSpeaker}>
+                <span className="sheet-row-left">
+                  <Volume2 size={18} />
+                  <span>Speaker On / Off</span>
+                </span>
+                <span className={`toggle-switch ${speakerOn ? 'is-on' : ''}`} />
+              </button>
 
-            <button
-              type="button"
-              className="popup-row popup-row--danger"
-              onClick={() => {
-                setSheetOpen(false);
-                onEndCall();
-              }}
-            >
-              <span className="popup-row-left">
-                <PhoneHangupFilledIcon size={20} />
-                <span>End Call</span>
-              </span>
-            </button>
+              <button
+                type="button"
+                id="btn-call-to-chat"
+                className="sheet-list-row"
+                onClick={() => {
+                  setSheetOpen(false);
+                  onSwitchToChat();
+                }}
+              >
+                <span className="sheet-row-left">
+                  <MessageSquare size={18} />
+                  <span>Open Text Chat</span>
+                </span>
+                <ChevronRight size={16} className="muted-icon" />
+              </button>
+
+              <button
+                type="button"
+                className="sheet-list-row"
+                onClick={() => {
+                  onAddFriend();
+                  setSheetOpen(false);
+                }}
+              >
+                <span className="sheet-row-left">
+                  <UserPlus size={18} />
+                  <span>{friendRequested ? 'Friend Request Sent' : 'Add Friend'}</span>
+                </span>
+                <ChevronRight size={16} className="muted-icon" />
+              </button>
+
+              <button
+                type="button"
+                className="sheet-list-row is-danger"
+                onClick={() => {
+                  setSheetOpen(false);
+                  onOpenReport();
+                }}
+              >
+                <span className="sheet-row-left">
+                  <AlertCircle size={18} />
+                  <span>Report User</span>
+                </span>
+                <ChevronRight size={16} className="muted-icon" />
+              </button>
+
+              <button
+                type="button"
+                className="sheet-list-row is-danger"
+                onClick={() => {
+                  setSheetOpen(false);
+                  onEndCall();
+                }}
+              >
+                <span className="sheet-row-left">
+                  <PhoneOff size={18} />
+                  <span>End Call</span>
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       )}

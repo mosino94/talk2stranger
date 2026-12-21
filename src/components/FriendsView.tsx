@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
-import { Bell, Phone, Plus, Search, Users } from 'lucide-react';
+import {
+  MessageSquare,
+  Phone,
+  Plus,
+  Search,
+  User,
+} from 'lucide-react';
 import type { FriendRequestItem, StrangerProfile } from '../types/app';
-import { ChatBubbleFilledIcon, PhoneFilledIcon } from './NativeIcons';
+import { CountryFlag } from './CountryFlag';
 
 interface FriendsViewProps {
   friends: StrangerProfile[];
@@ -12,7 +18,8 @@ interface FriendsViewProps {
   onAcceptRequest: (reqId: string) => void;
   onDeclineRequest: (reqId: string) => void;
   onCancelSentRequest: (reqId: string) => void;
-  onQuickMatch: (mode?: 'voice' | 'chat') => void;
+  onQuickMatch: () => void;
+  onOpenProfile?: () => void;
 }
 
 export const FriendsView: React.FC<FriendsViewProps> = ({
@@ -25,6 +32,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
   onDeclineRequest,
   onCancelSentRequest,
   onQuickMatch,
+  onOpenProfile,
 }) => {
   const [section, setSection] = useState<'friends' | 'requests'>('friends');
   const [reqSubTab, setReqSubTab] = useState<'received' | 'sent'>('received');
@@ -33,33 +41,39 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
   const received = requests.filter((r) => r.direction === 'received');
   const sent = requests.filter((r) => r.direction === 'sent');
 
-  const filteredFriends = friends.filter((f) =>
-    f.name.toLowerCase().includes(query.trim().toLowerCase())
+  const filteredFriends = friends.filter(
+    (f) =>
+      f.name.toLowerCase().includes(query.trim().toLowerCase()) ||
+      f.country.toLowerCase().includes(query.trim().toLowerCase())
   );
 
   return (
     <>
       <header className="panel-header">
-        <div className="panel-header-left">
-          <Users size={21} strokeWidth={1.9} />
-          <h2 className="panel-title">
-            {section === 'friends' ? 'My Friends' : 'Friend Requests'}
-          </h2>
+        <h2 className="panel-title">
+          {section === 'friends' ? 'Friends' : 'Friend Requests'}
+        </h2>
+        <div className="header-actions-group">
+          <button
+            type="button"
+            className="icon-btn-flat"
+            aria-label="New Match"
+            title="New Match"
+            onClick={onQuickMatch}
+          >
+            <Plus size={19} />
+          </button>
+          {onOpenProfile && (
+            <button
+              type="button"
+              className="profile-avatar-trigger"
+              aria-label="Account profile"
+              onClick={onOpenProfile}
+            >
+              <User size={16} strokeWidth={2} />
+            </button>
+          )}
         </div>
-
-        <button
-          type="button"
-          className="panel-bare-icon"
-          title={section === 'friends' ? 'Find Random Stranger' : 'Back to Friends'}
-          aria-label={section === 'friends' ? 'Find Random Stranger' : 'Back to Friends'}
-          onClick={
-            section === 'friends'
-              ? () => onQuickMatch('voice')
-              : () => setSection('friends')
-          }
-        >
-          {section === 'friends' ? <Plus size={22} /> : <Bell size={19} />}
-        </button>
       </header>
 
       <div className="underline-tabs">
@@ -68,7 +82,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
           className={`underline-tab ${section === 'friends' ? 'is-active' : ''}`}
           onClick={() => setSection('friends')}
         >
-          Friends
+          Friends ({friends.length})
         </button>
         <button
           type="button"
@@ -76,166 +90,145 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
           className={`underline-tab ${section === 'requests' ? 'is-active' : ''}`}
           onClick={() => setSection('requests')}
         >
-          Requests (Sent)
+          Requests ({received.length + sent.length})
         </button>
       </div>
 
       {section === 'friends' ? (
         <>
-          <div className="search-box">
-            <Search size={15} />
-            <input
-              type="text"
-              placeholder="Search friends..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
+          <div className="search-field-wrap">
+            <div className="search-field">
+              <Search size={15} className="muted-icon" />
+              <input
+                type="text"
+                placeholder="Search by name or country..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
           </div>
 
-          <div className="panel-scroll panel-scroll--cards">
-            {filteredFriends.map((friend) => (
-              <div
-                key={friend.id}
-                className={`person-card ${
-                  activePartnerId === friend.id ? 'is-selected' : ''
-                }`}
-              >
-                <button
-                  type="button"
-                  className="person-main"
-                  onClick={() => onChatFriend(friend)}
+          <div className="panel-scroll panel-scroll--flush">
+            {filteredFriends.length === 0 ? (
+              <div className="empty-state-note">No friends match your search.</div>
+            ) : (
+              filteredFriends.map((friend) => (
+                <div
+                  key={friend.id}
+                  className={`contact-row ${
+                    activePartnerId === friend.id ? 'is-selected' : ''
+                  }`}
                 >
-                  <div className="avatar-wrap">
-                    <img
-                      src={friend.avatar}
-                      alt={friend.name}
-                      className="avatar-img"
-                    />
-                    {friend.online && <span className="avatar-status-dot" />}
-                  </div>
-                  <div className="person-meta">
-                    <div className="person-name">
-                      <span>{friend.name}</span>
-                    </div>
-                    <div
-                      className={`person-sub ${friend.online ? 'is-online' : ''}`}
-                    >
-                      {friend.online ? (
-                        <>
-                          <span
-                            className="online-dot"
-                            style={{ width: 6, height: 6 }}
-                          />
-                          <span>Online</span>
-                        </>
-                      ) : (
-                        <span>{friend.lastSeen || 'Offline'}</span>
-                      )}
-                    </div>
-                  </div>
-                </button>
-
-                <div className="person-actions">
                   <button
                     type="button"
-                    className="flat-call-icon"
-                    aria-label={`Voice call ${friend.name}`}
-                    title="Voice Call"
-                    onClick={() => onCallFriend(friend)}
-                  >
-                    <PhoneFilledIcon size={17} />
-                  </button>
-                  <button
-                    type="button"
-                    className="flat-chat-icon"
-                    aria-label={`Chat with ${friend.name}`}
-                    title="Open Chat"
+                    className="contact-main"
                     onClick={() => onChatFriend(friend)}
                   >
-                    <ChatBubbleFilledIcon size={19} />
+                    <div className="avatar-wrap">
+                      <img
+                        src={friend.avatar}
+                        alt={friend.name}
+                        className="avatar-img"
+                      />
+                      {friend.online && <span className="avatar-status-dot" />}
+                    </div>
+                    <div className="contact-meta">
+                      <div className="contact-name-row">
+                        <span className="contact-name">{friend.name}</span>
+                        <span className="contact-country-tag">
+                          <CountryFlag country={friend.country} size="sm" />
+                          <span>{friend.country}</span>
+                        </span>
+                      </div>
+                      <div
+                        className={`contact-sub ${friend.online ? 'is-online' : ''}`}
+                      >
+                        {friend.online ? 'Online' : friend.lastSeen || 'Offline'}
+                      </div>
+                    </div>
                   </button>
-                </div>
-              </div>
-            ))}
 
-            {/* Quick Random Stranger Launcher Card */}
-            <div className="quick-match-strip">
-              <button
-                type="button"
-                id="btn-home-random-call"
-                className="btn-green-pill quick-match-btn"
-                onClick={() => onQuickMatch('voice')}
-              >
-                <Phone size={15} />
-                <span>Random Call</span>
-              </button>
-              <button
-                type="button"
-                id="btn-home-random-chat"
-                className="btn-outline-pill quick-match-btn"
-                onClick={() => onQuickMatch('chat')}
-              >
-                <ChatBubbleFilledIcon size={15} />
-                <span>Random Chat</span>
-              </button>
-            </div>
+                  <div className="contact-actions">
+                    <button
+                      type="button"
+                      className="action-icon-btn"
+                      aria-label={`Voice call ${friend.name}`}
+                      title="Voice Call"
+                      onClick={() => onCallFriend(friend)}
+                    >
+                      <Phone size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="action-icon-btn is-primary"
+                      aria-label={`Message ${friend.name}`}
+                      title="Message"
+                      onClick={() => onChatFriend(friend)}
+                    >
+                      <MessageSquare size={16} />
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </>
       ) : (
         <>
-          <div className="underline-tabs underline-tabs--sub">
+          <div className="subtab-bar">
             <button
               type="button"
-              className={`underline-tab ${reqSubTab === 'received' ? 'is-active' : ''}`}
+              className={`subtab-btn ${reqSubTab === 'received' ? 'is-active' : ''}`}
               onClick={() => setReqSubTab('received')}
             >
               Received ({received.length})
             </button>
             <button
               type="button"
-              className={`underline-tab ${reqSubTab === 'sent' ? 'is-active' : ''}`}
+              className={`subtab-btn ${reqSubTab === 'sent' ? 'is-active' : ''}`}
               onClick={() => setReqSubTab('sent')}
             >
               Sent ({sent.length})
             </button>
           </div>
 
-          <div className="panel-scroll panel-scroll--cards">
+          <div className="panel-scroll panel-scroll--flush">
             {reqSubTab === 'received' ? (
               received.length === 0 ? (
-                <div className="chat-system-pill">No pending friend requests</div>
+                <div className="empty-state-note">No pending friend requests.</div>
               ) : (
                 received.map((req) => (
-                  <div key={req.id} className="request-card">
-                    <div className="person-main">
-                      <div className="avatar-wrap">
-                        <img
-                          src={req.user.avatar}
-                          alt={req.user.name}
-                          className="avatar-img"
-                        />
-                      </div>
-                      <div className="person-meta">
-                        <div className="person-name">
-                          <span>{req.user.name}</span>
+                  <div key={req.id} className="request-row">
+                    <div className="contact-main">
+                      <img
+                        src={req.user.avatar}
+                        alt={req.user.name}
+                        className="avatar-img"
+                      />
+                      <div className="contact-meta">
+                        <div className="contact-name-row">
+                          <span className="contact-name">{req.user.name}</span>
+                          <span className="contact-country-tag">
+                            <CountryFlag country={req.user.country} size="sm" />
+                            <span>{req.user.country}</span>
+                          </span>
                         </div>
-                        <div className="person-sub">
-                          Sent you a friend request · {req.timeAgo}
+                        <div className="contact-sub">
+                          Sent a request · {req.timeAgo}
                         </div>
                       </div>
                     </div>
-
-                    <div className="request-actions">
+                    <div className="request-btn-pair">
                       <button
                         type="button"
-                        className="btn-green-pill"
+                        className="btn-primary btn-sm"
                         onClick={() => onAcceptRequest(req.id)}
                       >
                         Accept
                       </button>
                       <button
                         type="button"
-                        className="btn-outline-pill"
+                        className="btn-secondary btn-sm"
                         onClick={() => onDeclineRequest(req.id)}
                       >
                         Decline
@@ -245,37 +238,36 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 ))
               )
             ) : sent.length === 0 ? (
-              <div className="chat-system-pill">No sent requests</div>
+              <div className="empty-state-note">No sent requests.</div>
             ) : (
               sent.map((req) => (
-                <div key={req.id} className="request-card">
-                  <div className="person-main">
-                    <div className="avatar-wrap">
-                      <img
-                        src={req.user.avatar}
-                        alt={req.user.name}
-                        className="avatar-img"
-                      />
-                    </div>
-                    <div className="person-meta">
-                      <div className="person-name">
-                        <span>{req.user.name}</span>
+                <div key={req.id} className="request-row">
+                  <div className="contact-main">
+                    <img
+                      src={req.user.avatar}
+                      alt={req.user.name}
+                      className="avatar-img"
+                    />
+                    <div className="contact-meta">
+                      <div className="contact-name-row">
+                        <span className="contact-name">{req.user.name}</span>
+                        <span className="contact-country-tag">
+                          <CountryFlag country={req.user.country} size="sm" />
+                          <span>{req.user.country}</span>
+                        </span>
                       </div>
-                      <div className="person-sub">
+                      <div className="contact-sub">
                         Request sent · {req.timeAgo}
                       </div>
                     </div>
                   </div>
-
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <button
-                      type="button"
-                      className="btn-outline-pill"
-                      onClick={() => onCancelSentRequest(req.id)}
-                    >
-                      Cancel Request
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    className="btn-secondary btn-sm"
+                    onClick={() => onCancelSentRequest(req.id)}
+                  >
+                    Cancel
+                  </button>
                 </div>
               ))
             )}

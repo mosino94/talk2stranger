@@ -1,36 +1,50 @@
 import React, { useState } from 'react';
-import { Clock, MoreVertical } from 'lucide-react';
+import { MessageSquare, Phone, User } from 'lucide-react';
 import type { HistoryItem, StrangerProfile } from '../types/app';
-import { ChatBubbleFilledIcon, PhoneFilledIcon } from './NativeIcons';
+import { CountryFlag } from './CountryFlag';
 
 interface HistoryViewProps {
   history: HistoryItem[];
   onCallUser: (user: StrangerProfile) => void;
   onChatUser: (user: StrangerProfile) => void;
+  onOpenProfile?: () => void;
 }
 
 export const HistoryView: React.FC<HistoryViewProps> = ({
   history,
   onCallUser,
   onChatUser,
+  onOpenProfile,
 }) => {
-  const [filter, setFilter] = useState<'call' | 'chat'>('call');
+  const [filter, setFilter] = useState<'all' | 'call' | 'chat'>('all');
 
-  const items = history.filter((item) => item.type === filter);
+  const items =
+    filter === 'all' ? history : history.filter((item) => item.type === filter);
 
   return (
     <>
       <header className="panel-header">
-        <div className="panel-header-left">
-          <Clock size={21} strokeWidth={1.9} />
-          <h2 className="panel-title">Call &amp; Chat History</h2>
-        </div>
-        <span className="panel-bare-icon" aria-hidden="true">
-          <MoreVertical size={18} strokeWidth={2} />
-        </span>
+        <h2 className="panel-title">History</h2>
+        {onOpenProfile && (
+          <button
+            type="button"
+            className="profile-avatar-trigger"
+            aria-label="Account profile"
+            onClick={onOpenProfile}
+          >
+            <User size={16} strokeWidth={2} />
+          </button>
+        )}
       </header>
 
-      <div className="underline-tabs" style={{ gridTemplateColumns: '1fr 1fr' }}>
+      <div className="underline-tabs underline-tabs--3">
+        <button
+          type="button"
+          className={`underline-tab ${filter === 'all' ? 'is-active' : ''}`}
+          onClick={() => setFilter('all')}
+        >
+          All
+        </button>
         <button
           type="button"
           className={`underline-tab ${filter === 'call' ? 'is-active' : ''}`}
@@ -47,59 +61,56 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
         </button>
       </div>
 
-      <div className="panel-scroll panel-scroll--cards">
+      <div className="panel-scroll panel-scroll--flush">
         {items.length === 0 ? (
-          <div className="chat-system-pill">No {filter === 'call' ? 'calls' : 'chats'} yet</div>
+          <div className="empty-state-note">No records in this tab yet.</div>
         ) : (
           items.map((item) => (
-            <div key={item.id} className="person-card">
+            <div key={item.id} className="contact-row">
               <button
                 type="button"
-                className="person-main"
+                className="contact-main"
                 onClick={() =>
                   item.type === 'call'
                     ? onCallUser(item.user)
                     : onChatUser(item.user)
                 }
               >
-                <div className="avatar-wrap">
-                  <img
-                    src={item.user.avatar}
-                    alt={item.user.name}
-                    className="avatar-img"
-                  />
-                </div>
-                <div className="person-meta">
-                  <div className="person-name">
-                    <span>{item.user.name}</span>
+                <img
+                  src={item.user.avatar}
+                  alt={item.user.name}
+                  className="avatar-img"
+                />
+                <div className="contact-meta">
+                  <div className="contact-name-row">
+                    <span className="contact-name">{item.user.name}</span>
+                    <CountryFlag country={item.user.country} size="sm" />
                   </div>
-                  <div className="person-sub">
-                    <span>
-                      {item.summary} · {item.duration}
-                    </span>
+                  <div className="contact-sub">
+                    {item.summary} · {item.duration}
                   </div>
                 </div>
               </button>
 
-              <div className="person-actions" style={{ gap: 10 }}>
-                <span className="history-date-label">{item.dateLabel}</span>
+              <div className="contact-actions">
+                <span className="contact-date">{item.dateLabel}</span>
                 {item.type === 'call' ? (
                   <button
                     type="button"
-                    className="flat-call-icon"
-                    aria-label={`Redial ${item.user.name}`}
+                    className="action-icon-btn"
+                    aria-label={`Call ${item.user.name}`}
                     onClick={() => onCallUser(item.user)}
                   >
-                    <PhoneFilledIcon size={17} />
+                    <Phone size={15} />
                   </button>
                 ) : (
                   <button
                     type="button"
-                    className="flat-chat-icon"
-                    aria-label={`Open chat with ${item.user.name}`}
+                    className="action-icon-btn is-primary"
+                    aria-label={`Message ${item.user.name}`}
                     onClick={() => onChatUser(item.user)}
                   >
-                    <ChatBubbleFilledIcon size={18} />
+                    <MessageSquare size={15} />
                   </button>
                 )}
               </div>

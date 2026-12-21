@@ -3,6 +3,8 @@ export type MatchMode = 'voice' | 'chat';
 export type AppView = 'landing' | 'app' | 'info';
 export type MainTab = 'home' | 'friends' | 'history' | 'settings';
 export type SessionState = 'idle' | 'searching' | 'on_call' | 'chatting';
+export type GenderPreference = 'any' | 'male' | 'female';
+export type MatchScope = 'local' | 'international';
 
 export interface StrangerProfile {
   id: string;
@@ -47,6 +49,17 @@ export interface UserPreferences {
   language: string;
   region: string;
   interests: string[];
+  genderPref: GenderPreference;
+  matchScope: MatchScope;
+  detectedCountry: string;
+  localDivision: string;
+  localDistrict: string;
+  localUniversity: string;
+  priorityCountries: string[];
+  avoidCountries: string[];
+  ageRange: string;
+  onlyVoiceCall: boolean;
+  onlyChat: boolean;
   hideIpRelay: boolean;
   profanityFilter: boolean;
   notifications: boolean;

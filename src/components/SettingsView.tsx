@@ -7,8 +7,8 @@ import {
   Info,
   LogOut,
   Moon,
-  Settings,
   Shield,
+  SlidersHorizontal,
   Sun,
   User,
 } from 'lucide-react';
@@ -20,6 +20,7 @@ interface SettingsViewProps {
   blockedCount: number;
   onToggleTheme: () => void;
   onUpdatePrefs: (patch: Partial<UserPreferences>) => void;
+  onOpenMatchSettings: () => void;
   onOpenRules: () => void;
   onReturnLanding: () => void;
   onToast: (msg: string) => void;
@@ -31,6 +32,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   blockedCount,
   onToggleTheme,
   onUpdatePrefs,
+  onOpenMatchSettings,
   onOpenRules,
   onReturnLanding,
   onToast,
@@ -38,14 +40,32 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   return (
     <>
       <header className="panel-header">
-        <div className="panel-header-left">
-          <Settings size={22} />
-          <h2 className="panel-title">Settings</h2>
-        </div>
+        <h2 className="panel-title">Settings</h2>
       </header>
 
-      <div className="panel-scroll">
-        <div className="settings-group">
+      <div className="panel-scroll settings-scroll">
+        <div className="settings-section-label">Matching</div>
+        <div className="settings-card">
+          <button
+            type="button"
+            id="btn-settings-open-match"
+            className="settings-row"
+            onClick={onOpenMatchSettings}
+          >
+            <div className="settings-row-left">
+              <SlidersHorizontal size={18} />
+              <div>
+                <div className="settings-row-title">Match Settings</div>
+                <div className="settings-row-desc">
+                  {prefs.matchScope === 'local'
+                    ? `Local · ${prefs.detectedCountry}`
+                    : 'International · Global matching'}
+                </div>
+              </div>
+            </div>
+            <ChevronRight size={16} className="muted-icon" />
+          </button>
+
           <button
             type="button"
             id="btn-toggle-theme"
@@ -53,34 +73,35 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onClick={onToggleTheme}
           >
             <div className="settings-row-left">
-              {theme === 'dark' ? <Moon size={19} /> : <Sun size={19} />}
+              {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
               <div>
-                <div>Appearance</div>
+                <div className="settings-row-title">Appearance</div>
                 <div className="settings-row-desc">
-                  {theme === 'dark'
-                    ? 'Night Lake (Dark Mode)'
-                    : 'Golden Sunset (Light Mode)'}
+                  {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
                 </div>
               </div>
             </div>
             <span className={`toggle-switch ${theme === 'dark' ? 'is-on' : ''}`} />
           </button>
+        </div>
 
+        <div className="settings-section-label">Preferences &amp; Privacy</div>
+        <div className="settings-card">
           <button
             type="button"
             className="settings-row"
             onClick={() =>
-              onToast('Anonymous Guest Session active · Optional Google Sign-In ready in Step 2')
+              onToast('Guest session active · Trust Score 98/100')
             }
           >
             <div className="settings-row-left">
-              <User size={19} />
+              <User size={18} />
               <div>
-                <div>Account Settings</div>
-                <div className="settings-row-desc">Guest · Trust Score 98/100</div>
+                <div className="settings-row-title">Account</div>
+                <div className="settings-row-desc">Anonymous Guest · Trust 98/100</div>
               </div>
             </div>
-            <ChevronRight size={17} opacity={0.5} />
+            <ChevronRight size={16} className="muted-icon" />
           </button>
 
           <button
@@ -91,10 +112,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             }
           >
             <div className="settings-row-left">
-              <Bell size={19} />
+              <Bell size={18} />
               <div>
-                <div>Notifications</div>
-                <div className="settings-row-desc">Incoming friend calls &amp; chats</div>
+                <div className="settings-row-title">Notifications</div>
+                <div className="settings-row-desc">Incoming calls and friend messages</div>
               </div>
             </div>
             <span
@@ -110,11 +131,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             }
           >
             <div className="settings-row-left">
-              <Shield size={19} />
+              <Shield size={18} />
               <div>
-                <div>Privacy &amp; Safety (Hide IP Relay)</div>
+                <div className="settings-row-title">Hide IP Relay</div>
                 <div className="settings-row-desc">
-                  Route voice calls via encrypted TURN relay
+                  Route voice audio through encrypted TURN relay
                 </div>
               </div>
             </div>
@@ -133,11 +154,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             }
           >
             <div className="settings-row-left">
-              <EyeOff size={19} />
+              <EyeOff size={18} />
               <div>
-                <div>Anonymous Silhouette Calls</div>
+                <div className="settings-row-title">Anonymous Silhouette Calls</div>
                 <div className="settings-row-desc">
-                  Show neutral silhouette avatar on random calls
+                  Hide portrait photos during stranger calls
                 </div>
               </div>
             </div>
@@ -155,39 +176,42 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               onToast(
                 blockedCount === 0
                   ? 'No blocked users yet'
-                  : `${blockedCount} user(s) blocked and isolated from matching`
+                  : `${blockedCount} user(s) blocked`
               )
             }
           >
             <div className="settings-row-left">
-              <Ban size={19} />
+              <Ban size={18} />
               <div>
-                <div>Blocked Users</div>
+                <div className="settings-row-title">Blocked Users</div>
                 <div className="settings-row-desc">{blockedCount} blocked</div>
               </div>
             </div>
-            <ChevronRight size={17} opacity={0.5} />
+            <ChevronRight size={16} className="muted-icon" />
           </button>
+        </div>
 
+        <div className="settings-section-label">Support</div>
+        <div className="settings-card">
           <button type="button" className="settings-row" onClick={onOpenRules}>
             <div className="settings-row-left">
-              <Info size={19} />
+              <Info size={18} />
               <div>
-                <div>About Talk2Stranger</div>
-                <div className="settings-row-desc">v1.0 · Zero-Log Ephemeral Engine</div>
+                <div className="settings-row-title">Safety &amp; Guidelines</div>
+                <div className="settings-row-desc">Talk2Stranger v1.0</div>
               </div>
             </div>
-            <ChevronRight size={17} opacity={0.5} />
+            <ChevronRight size={16} className="muted-icon" />
           </button>
 
           <button
             type="button"
-            className="settings-row settings-row--danger"
+            className="settings-row is-danger"
             onClick={onReturnLanding}
           >
             <div className="settings-row-left">
-              <LogOut size={19} />
-              <span>Return to Landing Page</span>
+              <LogOut size={18} />
+              <span className="settings-row-title">Return to Landing Page</span>
             </div>
           </button>
         </div>
