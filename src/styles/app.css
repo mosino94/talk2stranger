@@ -3902,6 +3902,10 @@ img {
   }
 }
 
+.list-column > .botanical-sprig--tr {
+  display: none;
+}
+
 [data-theme='dark'] .botanical-sprig {
   opacity: 0.32;
 }
