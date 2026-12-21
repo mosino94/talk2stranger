@@ -1,17 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  AlertOctagon,
   CheckCheck,
   ChevronLeft,
+  ChevronRight,
   MoreVertical,
   Paperclip,
-  SkipForward,
   Smile,
   UserPlus,
 } from 'lucide-react';
 import type { ChatMessage, StrangerProfile, ThemeMode } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
-import { PhoneFilledIcon, SendFilledIcon } from './NativeIcons';
+import {
+  BotanicalSprigBottomRight,
+  BotanicalSprigTopRight,
+} from './BotanicalDecor';
+import {
+  NextFilledIcon,
+  PhoneFilledIcon,
+  ReportBubbleFilledIcon,
+  SendFilledIcon,
+} from './NativeIcons';
 
 interface ChatScreenProps {
   partner: StrangerProfile;
@@ -90,15 +98,17 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
 
   return (
     <div className="chat-stage" id="chat-screen">
-      {/* Crisp Sunset / Night Lakeside Backdrop with airy top sky fade (exact pasted.png & pasted_2.png) */}
+      {/* Golden-Hour Sunset / Night Lake Horizon Backdrop + Watercolor Olive Sprigs (exact pasted_2.png bottom-right) */}
       <img
         src={theme === 'dark' ? APP_IMAGES.lakeDark : APP_IMAGES.lakeLight}
         alt=""
         className="chat-wallpaper"
       />
       <div className="chat-wallpaper-fade" aria-hidden="true" />
+      <BotanicalSprigTopRight />
+      <BotanicalSprigBottomRight />
 
-      {/* Clean WhatsApp-Style Top Header */}
+      {/* Clean Native Top Header (exact pasted.png top-right & pasted_2.png bottom-right) */}
       <header className="chat-header">
         <div className="chat-header-left">
           <button
@@ -107,7 +117,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
             aria-label="Back"
             onClick={onBack}
           >
-            <ChevronLeft size={21} strokeWidth={2.2} />
+            <ChevronLeft size={22} strokeWidth={2.1} />
           </button>
 
           <img
@@ -130,24 +140,24 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
         <div className="chat-header-actions">
           <button
             type="button"
+            id="btn-chat-start-call"
+            className="chat-header-icon"
+            aria-label="Voice Call"
+            title={isOnCallInBackground ? 'Return to Voice Call' : 'Start Voice Call'}
+            onClick={isOnCallInBackground ? onReturnToCall : onStartVoiceCall}
+          >
+            <PhoneFilledIcon size={18} />
+          </button>
+
+          <button
+            type="button"
             id="btn-chat-next"
             className="chat-header-icon"
             aria-label="Next Stranger"
             title="Next Stranger"
             onClick={onNextStranger}
           >
-            <SkipForward size={18} strokeWidth={2} />
-          </button>
-
-          <button
-            type="button"
-            id="btn-chat-start-call"
-            className="chat-header-icon"
-            aria-label="Voice Call"
-            title={isOnCallInBackground ? 'Return to Voice Call' : 'Voice Call'}
-            onClick={isOnCallInBackground ? onReturnToCall : onStartVoiceCall}
-          >
-            <PhoneFilledIcon size={18} />
+            <NextFilledIcon size={18} />
           </button>
 
           <div style={{ position: 'relative' }}>
@@ -157,49 +167,38 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
               aria-label="Chat options"
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              <MoreVertical size={19} />
+              <MoreVertical size={19} strokeWidth={2} />
             </button>
 
             {menuOpen && (
-              <div
-                style={{
-                  position: 'absolute',
-                  right: 0,
-                  top: 42,
-                  width: 196,
-                  background: 'var(--bg-card-solid)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 16,
-                  boxShadow: 'var(--shadow-card)',
-                  overflow: 'hidden',
-                  zIndex: 20,
-                }}
-              >
+              <div className="floating-dropdown-card">
                 <button
                   type="button"
-                  className="settings-row"
+                  className="popup-row"
                   onClick={() => {
                     onAddFriend();
                     setMenuOpen(false);
                   }}
                 >
-                  <span className="settings-row-left" style={{ fontSize: 13.5 }}>
-                    <UserPlus size={16} />
+                  <span className="popup-row-left">
+                    <UserPlus size={18} strokeWidth={1.9} />
                     <span>{friendRequested ? 'Request Sent' : 'Add Friend'}</span>
                   </span>
+                  <ChevronRight size={16} opacity={0.55} />
                 </button>
                 <button
                   type="button"
-                  className="settings-row settings-row--danger"
+                  className="popup-row popup-row--danger"
                   onClick={() => {
                     onOpenReport();
                     setMenuOpen(false);
                   }}
                 >
-                  <span className="settings-row-left" style={{ fontSize: 13.5 }}>
-                    <AlertOctagon size={16} />
+                  <span className="popup-row-left">
+                    <ReportBubbleFilledIcon size={18} />
                     <span>Report User</span>
                   </span>
+                  <ChevronRight size={16} opacity={0.7} />
                 </button>
               </div>
             )}
@@ -223,7 +222,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
         </button>
       )}
 
-      {/* Clean Messages Feed */}
+      {/* Refined Airy Message Bubbles (exact pasted.png & pasted_2.png proportions) */}
       <div className="chat-messages">
         {messages.map((msg) => {
           if (msg.sender === 'system') {
@@ -248,12 +247,12 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
                     className="msg-photo"
                   />
                 )}
-                {msg.text && <div>{msg.text}</div>}
+                {msg.text && <div className="msg-text">{msg.text}</div>}
                 <div className="msg-meta">
                   <span>{msg.time}</span>
                   {isMe && (
                     <span className="msg-ticks" aria-label="Read">
-                      <CheckCheck size={14} />
+                      <CheckCheck size={14} strokeWidth={2.1} />
                     </span>
                   )}
                 </div>
@@ -276,7 +275,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
         <div ref={endRef} />
       </div>
 
-      {/* Whisper-Clean Floating Message Composer (matches pasted.png & pasted_2.png) */}
+      {/* Floating Pill Composer (exact pasted.png & pasted_2.png) */}
       <div className="chat-composer-wrap">
         {showEmoji && (
           <div className="emoji-tray">
@@ -300,7 +299,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
             aria-label="Emoji"
             onClick={() => setShowEmoji((v) => !v)}
           >
-            <Smile size={20} strokeWidth={1.8} />
+            <Smile size={21} strokeWidth={1.75} />
           </button>
 
           <input
@@ -314,11 +313,11 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
           <button
             type="button"
             className="composer-icon-btn"
-            aria-label="Share photo"
+            aria-label="Attach photo"
             title="Share photo"
             onClick={onSendDemoPhoto}
           >
-            <Paperclip size={18} strokeWidth={1.9} />
+            <Paperclip size={19} strokeWidth={1.85} />
           </button>
 
           <button

@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { Check, ShieldCheck, Smartphone, X } from 'lucide-react';
+import { Check, ChevronRight, Download, ShieldCheck, X } from 'lucide-react';
 import type { UserPreferences } from '../types/app';
 import { INTEREST_OPTIONS, LANGUAGE_OPTIONS } from '../data/mockData';
+import { ReportBubbleFilledIcon } from './NativeIcons';
 
 const REPORT_REASONS = [
   'Harassment or abusive language',
-  'Inappropriate or explicit audio/text',
-  'Spam, scam, or phishing links',
+  'Inappropriate audio or messages',
+  'Spam, scam, or suspicious links',
   'Underage user (under 18)',
-  'Bot or automated recording',
+  'Automated bot or recording',
 ];
 
 export const ReportModal: React.FC<{
@@ -20,38 +21,52 @@ export const ReportModal: React.FC<{
 
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h3 className="modal-title">Report {partnerName}</h3>
-          <button type="button" className="icon-btn" onClick={onClose}>
+      <div className="popup-sheet-card" onClick={(e) => e.stopPropagation()}>
+        <div className="popup-card-head">
+          <span className="popup-head-title popup-head-title--danger">
+            <ReportBubbleFilledIcon size={20} />
+            <span>Report {partnerName}</span>
+          </span>
+          <button type="button" className="popup-close-btn" onClick={onClose} aria-label="Close">
             <X size={18} />
           </button>
         </div>
-        <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-          This user will be disconnected immediately, blocked from matching with you
-          again, and reviewed by our automated Trust &amp; Safety system.
+
+        <p className="popup-card-sub">
+          They will be disconnected immediately and blocked from matching with you again.
         </p>
 
-        <div className="report-reasons">
-          {REPORT_REASONS.map((reason) => (
-            <button
-              key={reason}
-              type="button"
-              className={`reason-btn ${selected === reason ? 'is-selected' : ''}`}
-              onClick={() => setSelected(reason)}
-            >
-              {reason}
-            </button>
-          ))}
+        <div className="popup-divider-list">
+          {REPORT_REASONS.map((reason) => {
+            const active = selected === reason;
+            return (
+              <button
+                key={reason}
+                type="button"
+                className={`popup-radio-row ${active ? 'is-selected' : ''}`}
+                onClick={() => setSelected(reason)}
+              >
+                <span>{reason}</span>
+                <span className={`popup-radio-circle ${active ? 'is-selected' : ''}`}>
+                  {active && <Check size={12} strokeWidth={2.6} />}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        <button
-          type="button"
-          className="btn-danger-pill"
-          onClick={() => onSubmit(selected)}
-        >
-          Submit Report &amp; Skip
-        </button>
+        <div className="popup-card-actions">
+          <button type="button" className="btn-outline-pill" onClick={onClose}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="btn-danger-pill"
+            onClick={() => onSubmit(selected)}
+          >
+            Report &amp; Skip
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -59,36 +74,37 @@ export const ReportModal: React.FC<{
 
 export const RulesModal: React.FC<{ onClose: () => void }> = ({ onClose }) => (
   <div className="modal-overlay" role="dialog" aria-modal="true" onClick={onClose}>
-    <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-      <div className="modal-header">
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+    <div className="popup-sheet-card" onClick={(e) => e.stopPropagation()}>
+      <div className="popup-card-head">
+        <span className="popup-head-title">
           <ShieldCheck size={20} color="var(--brand-green)" />
-          <h3 className="modal-title">Rules &amp; Safety</h3>
+          <span>Rules &amp; Safety</span>
         </span>
-        <button type="button" className="icon-btn" onClick={onClose}>
+        <button type="button" className="popup-close-btn" onClick={onClose} aria-label="Close">
           <X size={18} />
         </button>
       </div>
-      <ul
-        style={{
-          paddingLeft: 18,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
-          fontSize: 14,
-          color: 'var(--text-secondary)',
-          lineHeight: 1.5,
-          marginBottom: 18,
-        }}
-      >
-        <li>You must be 18+ to use Talk2Stranger.</li>
-        <li>Be respectful—harassment, hate speech, or explicit content triggers instant auto-ban.</li>
-        <li>Voice calls are DTLS-SRTP encrypted and chats are ephemeral (zero history stored).</li>
-        <li>Never share financial details, passwords, or private home addresses.</li>
-      </ul>
-      <button type="button" className="btn-green-pill" style={{ width: '100%' }} onClick={onClose}>
-        Got It
-      </button>
+
+      <div className="popup-divider-list">
+        <div className="popup-info-row">
+          <strong>18+ Only</strong>
+          <span>You must be 18 or older to join voice calls or text chats.</span>
+        </div>
+        <div className="popup-info-row">
+          <strong>Respectful Conversations</strong>
+          <span>Harassment, hate speech, or explicit behavior triggers instant auto-ban.</span>
+        </div>
+        <div className="popup-info-row">
+          <strong>Private &amp; Ephemeral</strong>
+          <span>Voice calls are encrypted and text chats vanish when you disconnect.</span>
+        </div>
+      </div>
+
+      <div className="popup-card-actions popup-card-actions--single">
+        <button type="button" className="btn-green-pill" onClick={onClose}>
+          I Understand
+        </button>
+      </div>
     </div>
   </div>
 );
@@ -106,133 +122,96 @@ export const InstallModal: React.FC<{
   const isAndroid = platform === 'android-chrome';
   const isMacSafari = platform === 'desktop-safari';
 
-  const platformLabel = isIos
-    ? 'iPhone / iPad (iOS)'
+  const steps = isIos
+    ? [
+        'Open Talk2Stranger in Safari',
+        'Tap the Share icon at the bottom bar',
+        'Tap "Add to Home Screen" → Add',
+      ]
     : isAndroid
-      ? 'Android Phone'
+      ? [
+          'Tap the ⋮ Menu in Chrome (top right)',
+          'Tap "Install app" or "Add to Home screen"',
+          'Confirm Install to add it with your phone apps',
+        ]
       : isMacSafari
-        ? 'macOS Safari'
-        : 'Desktop (Windows / Mac / Linux)';
+        ? [
+            'Click File in the top Safari menu bar',
+            'Select "Add to Dock..."',
+            'Click Add to launch as a standalone Mac app',
+          ]
+        : [
+            'Click the Install icon (⊕) in your browser address bar',
+            'Or open browser menu (⋮) → Save & Share → Install Talk2Stranger',
+            'Opens in its own clean app window from your Desktop or Taskbar',
+          ];
 
   const handleInstallClick = async () => {
     const res = await onTriggerNative();
     if (res === 'accepted') {
-      setStatusNote('Talk2Stranger is being added as a standalone app!');
+      setStatusNote('Installing Talk2Stranger to your device...');
     } else if (res === 'dismissed') {
-      setStatusNote('Install dismissed — you can install anytime from here.');
+      setStatusNote('You can install anytime from the top bar.');
     }
   };
 
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="modal-card" id="install-app-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <Smartphone size={20} color="var(--brand-green)" />
-            <h3 className="modal-title">Install Talk2Stranger</h3>
+      <div className="popup-sheet-card" id="install-app-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="popup-card-head">
+          <span className="popup-head-title">
+            <Download size={19} color="var(--brand-green)" />
+            <span>Install Talk2Stranger</span>
           </span>
-          <button type="button" className="icon-btn" onClick={onClose}>
+          <button type="button" className="popup-close-btn" onClick={onClose} aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            padding: '4px 10px',
-            borderRadius: 999,
-            background: 'var(--brand-green-soft)',
-            color: 'var(--brand-green)',
-            fontSize: 12,
-            fontWeight: 700,
-            marginBottom: 12,
-          }}
-        >
-          Detected: {platformLabel}
-        </div>
+        <p className="popup-card-sub">
+          {isInstalled
+            ? 'Talk2Stranger is already installed on your device.'
+            : isIos || isAndroid
+              ? 'Add Talk2Stranger to your Home Screen for a full-screen native phone app experience.'
+              : 'Install Talk2Stranger to your Desktop or Dock so it runs in its own native app window.'}
+        </p>
 
-        {isInstalled ? (
-          <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.55, marginBottom: 16 }}>
-            Talk2Stranger is already installed on your device as a standalone app.
-          </p>
-        ) : (
-          <>
-            <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.55, marginBottom: 14 }}>
-              Add Talk2Stranger to your {isIos || isAndroid ? 'Home Screen' : 'Desktop / Dock'} so it
-              opens in its own clean app window just like a native phone or desktop app.
-            </p>
-
-            {canPromptNative && (
-              <button
-                type="button"
-                id="btn-native-install-trigger"
-                className="btn-green-pill"
-                style={{ width: '100%', padding: '12px 16px', marginBottom: 14 }}
-                onClick={handleInstallClick}
-              >
-                Install App Now
-              </button>
-            )}
-
-            <div
-              style={{
-                padding: 14,
-                borderRadius: 16,
-                background: 'var(--bg-surface-muted)',
-                fontSize: 13.5,
-                color: 'var(--text-primary)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 9,
-                marginBottom: 16,
-                lineHeight: 1.48,
-              }}
-            >
-              {isIos ? (
-                <>
-                  <div><strong>1.</strong> Open this page in <strong>Safari</strong></div>
-                  <div><strong>2.</strong> Tap the <strong>Share (↑)</strong> icon at the bottom bar</div>
-                  <div><strong>3.</strong> Scroll down &amp; tap <strong>&ldquo;Add to Home Screen&rdquo;</strong> → <strong>Add</strong></div>
-                </>
-              ) : isAndroid ? (
-                <>
-                  <div><strong>1.</strong> Tap the <strong>⋮ Menu</strong> button in Chrome (top right)</div>
-                  <div><strong>2.</strong> Tap <strong>&ldquo;Add to Home screen&rdquo;</strong> or <strong>&ldquo;Install app&rdquo;</strong></div>
-                  <div><strong>3.</strong> Confirm <strong>Install</strong> — it appears with your apps like WhatsApp</div>
-                </>
-              ) : isMacSafari ? (
-                <>
-                  <div><strong>1.</strong> Click <strong>File</strong> in the top macOS Safari menu bar</div>
-                  <div><strong>2.</strong> Choose <strong>&ldquo;Add to Dock...&rdquo;</strong></div>
-                  <div><strong>3.</strong> Click <strong>Add</strong> to launch Talk2Stranger as a standalone Mac app</div>
-                </>
-              ) : (
-                <>
-                  <div><strong>1.</strong> In Chrome or Edge, click the <strong>Install icon (⊕)</strong> on the right side of the address bar</div>
-                  <div><strong>2.</strong> Or open browser menu (<strong>⋮</strong>) → <strong>Save &amp; Share</strong> → <strong>Install Talk2Stranger</strong></div>
-                  <div><strong>3.</strong> Launches in its own native desktop app window with taskbar/dock icon</div>
-                </>
-              )}
-            </div>
-
-            {statusNote && (
-              <p style={{ fontSize: 12.5, color: 'var(--brand-green)', fontWeight: 600, marginBottom: 12 }}>
-                {statusNote}
-              </p>
-            )}
-          </>
+        {!isInstalled && (
+          <div className="popup-divider-list">
+            {steps.map((step, i) => (
+              <div key={step} className="popup-step-row">
+                <span className="popup-step-num">{i + 1}</span>
+                <span>{step}</span>
+              </div>
+            ))}
+          </div>
         )}
 
-        <button
-          type="button"
-          className={canPromptNative ? 'btn-outline-pill' : 'btn-green-pill'}
-          style={{ width: '100%' }}
-          onClick={onClose}
-        >
-          {isInstalled ? 'Close' : 'Got It'}
-        </button>
+        {statusNote && (
+          <p style={{ fontSize: 12.5, color: 'var(--brand-green)', fontWeight: 600, padding: '0 20px 10px' }}>
+            {statusNote}
+          </p>
+        )}
+
+        <div className={`popup-card-actions ${canPromptNative && !isInstalled ? '' : 'popup-card-actions--single'}`}>
+          {canPromptNative && !isInstalled && (
+            <button
+              type="button"
+              id="btn-native-install-trigger"
+              className="btn-green-pill"
+              onClick={handleInstallClick}
+            >
+              Install Now
+            </button>
+          )}
+          <button
+            type="button"
+            className={canPromptNative && !isInstalled ? 'btn-outline-pill' : 'btn-green-pill'}
+            onClick={onClose}
+          >
+            {isInstalled ? 'Close' : 'Done'}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -253,83 +232,62 @@ export const PreferencesModal: React.FC<{
 
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h3 className="modal-title">Matching Preferences</h3>
-          <button type="button" className="icon-btn" onClick={onClose}>
+      <div className="popup-sheet-card" onClick={(e) => e.stopPropagation()}>
+        <div className="popup-card-head">
+          <span className="popup-head-title">
+            <span>Matching Preferences</span>
+          </span>
+          <button type="button" className="popup-close-btn" onClick={onClose} aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
-        <div style={{ marginBottom: 16 }}>
-          <label
-            style={{
-              display: 'block',
-              fontSize: 13,
-              fontWeight: 600,
-              color: 'var(--text-secondary)',
-              marginBottom: 6,
-            }}
-          >
-            Preferred Language
-          </label>
-          <select
-            value={prefs.language}
-            onChange={(e) => onUpdate({ language: e.target.value })}
-            style={{
-              width: '100%',
-              padding: '10px 12px',
-              borderRadius: 12,
-              border: '1px solid var(--border-strong)',
-              background: 'var(--bg-input)',
-              fontSize: 14,
-            }}
-          >
-            {LANGUAGE_OPTIONS.map((lang) => (
-              <option key={lang} value={lang}>
-                {lang}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div style={{ marginBottom: 18 }}>
-          <div
-            style={{
-              fontSize: 13,
-              fontWeight: 600,
-              color: 'var(--text-secondary)',
-              marginBottom: 8,
-            }}
-          >
-            Interest Tags (up to 5 for smart priority matching)
+        <div style={{ padding: '4px 20px 16px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="popup-select-row">
+            <span>Language</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <select
+                value={prefs.language}
+                onChange={(e) => onUpdate({ language: e.target.value })}
+                className="popup-inline-select"
+              >
+                {LANGUAGE_OPTIONS.map((lang) => (
+                  <option key={lang} value={lang}>
+                    {lang}
+                  </option>
+                ))}
+              </select>
+              <ChevronRight size={15} opacity={0.5} />
+            </span>
           </div>
-          <div className="interest-tags-wrap">
-            {INTEREST_OPTIONS.map((tag) => {
-              const active = prefs.interests.includes(tag);
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  className={`interest-chip ${active ? 'is-selected' : ''}`}
-                  onClick={() => toggleInterest(tag)}
-                >
-                  {active && (
-                    <Check
-                      size={12}
-                      style={{ display: 'inline', marginRight: 4, verticalAlign: 'middle' }}
-                    />
-                  )}
-                  {tag}
-                </button>
-              );
-            })}
+
+          <div>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 10 }}>
+              Interests (up to 5)
+            </div>
+            <div className="interest-tags-wrap">
+              {INTEREST_OPTIONS.map((tag) => {
+                const active = prefs.interests.includes(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    className={`interest-chip ${active ? 'is-selected' : ''}`}
+                    onClick={() => toggleInterest(tag)}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        <button type="button" className="btn-green-pill" style={{ width: '100%' }} onClick={onClose}>
-          Save Preferences
-        </button>
+        <div className="popup-card-actions popup-card-actions--single">
+          <button type="button" className="btn-green-pill" onClick={onClose}>
+            Save Preferences
+          </button>
+        </div>
       </div>
     </div>
   );

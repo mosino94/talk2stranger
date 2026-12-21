@@ -2,23 +2,25 @@ import React, { useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  MessageCircle,
+  Mic,
+  MicOff,
   MoreVertical,
-  ShieldAlert,
   User,
   UserPlus,
+  Volume2,
 } from 'lucide-react';
 import type { StrangerProfile, ThemeMode } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
 import { BrandLogo } from './BrandLogo';
 import { SmoothVoiceWave } from './SmoothVoiceWave';
 import {
+  ChatBubbleFilledIcon,
   MicFilledIcon,
   MicOffFilledIcon,
   NextFilledIcon,
   PhoneHangupFilledIcon,
+  ReportBubbleFilledIcon,
   ReportFilledIcon,
-  SpeakerFilledIcon,
 } from './NativeIcons';
 
 interface VoiceCallScreenProps {
@@ -68,7 +70,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
       className={`call-stage ${theme === 'dark' ? 'call-stage--dark' : 'call-stage--light'}`}
       id="voice-call-screen"
     >
-      {/* Crisp Unblurred Golden Sunset Lake (Light) / Serene Night Lake (Dark) */}
+      {/* Sunset / Night Lake Photography */}
       <img
         src={theme === 'dark' ? APP_IMAGES.lakeDark : APP_IMAGES.lakeLight}
         alt=""
@@ -76,7 +78,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
       />
       <div className="call-scrim" />
 
-      {/* Minimal Top Bar matching pasted.png & pasted_2.png */}
+      {/* Top Bar (1:1 match to pasted.png & pasted_2.png) */}
       <header className="call-topbar">
         <button
           type="button"
@@ -85,7 +87,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
           title="Open Chat (Stay On call)"
           onClick={onSwitchToChat}
         >
-          <ChevronLeft size={20} strokeWidth={2.2} />
+          <ChevronLeft size={20} strokeWidth={2.1} />
         </button>
 
         <div className="call-brand-center">
@@ -103,20 +105,22 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
         </button>
       </header>
 
-      {/* Pure Editorial Caller Focus (exact pasted.png + pasted_5.png harmony) */}
+      {/* Center Caller Portrait with Double-Ring Mint Halo + Status + Name + Timer */}
       <section className="call-center">
         <div className={`call-avatar-halo ${muted ? 'is-muted' : ''}`}>
-          {anonymousAvatarMode ? (
-            <div className="call-avatar-anon">
-              <User size={62} strokeWidth={1.5} />
-            </div>
-          ) : (
-            <img
-              src={partner.avatar}
-              alt={partner.name}
-              className="call-avatar-img"
-            />
-          )}
+          <div className="call-avatar-inner-ring">
+            {anonymousAvatarMode ? (
+              <div className="call-avatar-anon">
+                <User size={62} strokeWidth={1.6} />
+              </div>
+            ) : (
+              <img
+                src={partner.avatar}
+                alt={partner.name}
+                className="call-avatar-img"
+              />
+            )}
+          </div>
         </div>
 
         <div className="call-online-status" id="on-call-status-badge">
@@ -138,7 +142,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
         </div>
       </section>
 
-      {/* Bottom Controls: 4 Filled-Icon Circular Buttons + Luminous Sine Wave */}
+      {/* Bottom Action Controls + Glowing Mint Sine Waveform */}
       <footer className="call-controls-area">
         <div className="call-primary-grid">
           <div className="call-ctrl-item">
@@ -162,9 +166,9 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               aria-label="End Call"
               onClick={onEndCall}
             >
-              <PhoneHangupFilledIcon size={25} />
+              <PhoneHangupFilledIcon size={26} />
             </button>
-            <span>End</span>
+            <span>End Call</span>
           </div>
 
           <div className="call-ctrl-item">
@@ -175,7 +179,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
               aria-label="Next Stranger"
               onClick={onNextStranger}
             >
-              <NextFilledIcon size={22} />
+              <NextFilledIcon size={21} />
             </button>
             <span>Next</span>
           </div>
@@ -197,7 +201,7 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
         <SmoothVoiceWave muted={muted} />
       </footer>
 
-      {/* Call Options Bottom Sheet (exact match to pasted.png & pasted_2.png) */}
+      {/* Floating Rounded-24px Call Options Pop-up Card (1:1 match to pasted_2.png col 2 Light & Dark) */}
       {sheetOpen && (
         <div
           className="sheet-backdrop"
@@ -207,18 +211,16 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
           onClick={() => setSheetOpen(false)}
         >
           <div
-            className="call-options-sheet"
+            className="call-options-floating-card"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sheet-handle" />
-
             <button
               type="button"
-              className="sheet-row"
+              className="popup-row"
               onClick={onToggleMute}
             >
-              <span className="sheet-row-left">
-                {muted ? <MicOffFilledIcon size={19} /> : <MicFilledIcon size={19} />}
+              <span className="popup-row-left">
+                {muted ? <MicOff size={20} strokeWidth={1.9} /> : <Mic size={20} strokeWidth={1.9} />}
                 <span>Mute / Unmute</span>
               </span>
               <span className={`toggle-switch ${!muted ? 'is-on' : ''}`} />
@@ -226,11 +228,11 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
 
             <button
               type="button"
-              className="sheet-row"
+              className="popup-row"
               onClick={onToggleSpeaker}
             >
-              <span className="sheet-row-left">
-                <SpeakerFilledIcon size={19} />
+              <span className="popup-row-left">
+                <Volume2 size={20} strokeWidth={1.9} />
                 <span>Speaker On / Off</span>
               </span>
               <span className={`toggle-switch ${speakerOn ? 'is-on' : ''}`} />
@@ -239,61 +241,61 @@ export const VoiceCallScreen: React.FC<VoiceCallScreenProps> = ({
             <button
               type="button"
               id="btn-call-to-chat"
-              className="sheet-row"
+              className="popup-row"
               onClick={() => {
                 setSheetOpen(false);
                 onSwitchToChat();
               }}
             >
-              <span className="sheet-row-left">
-                <MessageCircle size={19} />
-                <span>Open Text Chat (Stay On call)</span>
+              <span className="popup-row-left">
+                <ChatBubbleFilledIcon size={20} />
+                <span>Switch to Text Chat</span>
               </span>
-              <ChevronRight size={18} opacity={0.55} />
+              <ChevronRight size={18} strokeWidth={1.9} opacity={0.65} />
             </button>
 
             <button
               type="button"
-              className="sheet-row"
+              className="popup-row"
               onClick={() => {
                 onAddFriend();
                 setSheetOpen(false);
               }}
             >
-              <span className="sheet-row-left">
-                <UserPlus size={19} />
+              <span className="popup-row-left">
+                <UserPlus size={20} strokeWidth={1.9} />
                 <span>
-                  {friendRequested ? 'Friend Request Sent' : 'Send Friend Request'}
+                  {friendRequested ? 'Friend Request Sent' : 'Add Friend'}
                 </span>
               </span>
-              <ChevronRight size={18} opacity={0.55} />
+              <ChevronRight size={18} strokeWidth={1.9} opacity={0.65} />
             </button>
 
             <button
               type="button"
-              className="sheet-row sheet-row--danger"
+              className="popup-row popup-row--danger"
               onClick={() => {
                 setSheetOpen(false);
                 onOpenReport();
               }}
             >
-              <span className="sheet-row-left">
-                <ShieldAlert size={19} />
+              <span className="popup-row-left">
+                <ReportBubbleFilledIcon size={20} />
                 <span>Report User</span>
               </span>
-              <ChevronRight size={18} opacity={0.65} />
+              <ChevronRight size={18} strokeWidth={1.9} opacity={0.75} />
             </button>
 
             <button
               type="button"
-              className="sheet-row sheet-row--danger"
+              className="popup-row popup-row--danger"
               onClick={() => {
                 setSheetOpen(false);
                 onEndCall();
               }}
             >
-              <span className="sheet-row-left">
-                <PhoneHangupFilledIcon size={19} />
+              <span className="popup-row-left">
+                <PhoneHangupFilledIcon size={20} />
                 <span>End Call</span>
               </span>
             </button>

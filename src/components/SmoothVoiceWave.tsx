@@ -5,9 +5,9 @@ interface SmoothVoiceWaveProps {
 }
 
 /**
- * Renders the delicate, glowing continuous emerald audio waveform seen in
- * Talk2Stranger's production voice call design (smooth tapered multi-harmonic wave,
- * never chunky equalizer bars).
+ * Exact glowing emerald-mint continuous audio waveform matching pasted.png & pasted_2.png:
+ * Flat tapered outer tails -> expressive central multi-peak vocal modulation with
+ * soft emerald outer glow and crisp pale-mint core line.
  */
 export const SmoothVoiceWave: React.FC<SmoothVoiceWaveProps> = ({ muted }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -19,12 +19,12 @@ export const SmoothVoiceWave: React.FC<SmoothVoiceWaveProps> = ({ muted }) => {
     if (!ctx) return;
 
     let rafId = 0;
-    let phase = 0;
+    let phase = 0.8;
 
     const renderWave = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = 320;
-      const height = 64;
+      const width = 330;
+      const height = 74;
       if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
         canvas.width = width * dpr;
         canvas.height = height * dpr;
@@ -35,52 +35,60 @@ export const SmoothVoiceWave: React.FC<SmoothVoiceWaveProps> = ({ muted }) => {
       ctx.clearRect(0, 0, width, height);
 
       const midY = height / 2;
-      const ampScale = muted ? 0.08 : 1;
+      const amp = muted ? 0.05 : 1;
 
-      const drawStroke = (
-        lineWidth: number,
-        alpha: number,
-        freqMult: number,
-        phaseOffset: number,
-        blur: number
-      ) => {
-        const grad = ctx.createLinearGradient(0, 0, width, 0);
-        grad.addColorStop(0, 'rgba(116, 232, 160, 0)');
-        grad.addColorStop(0.18, `rgba(116, 232, 160, ${alpha * 0.45})`);
-        grad.addColorStop(0.5, `rgba(148, 248, 184, ${alpha})`);
-        grad.addColorStop(0.82, `rgba(116, 232, 160, ${alpha * 0.45})`);
-        grad.addColorStop(1, 'rgba(116, 232, 160, 0)');
-
+      const buildPath = () => {
         ctx.beginPath();
-        for (let x = 0; x <= width; x += 1.5) {
-          const norm = x / width;
-          // Smooth bell-curve envelope tapering cleanly to zero at both edges
-          const envelope = Math.pow(Math.sin(norm * Math.PI), 2.4);
-          const wave =
-            Math.sin(norm * 24 * freqMult + phase + phaseOffset) * 14 +
-            Math.sin(norm * 46 * freqMult - phase * 1.35 + phaseOffset) * 8.5 +
-            Math.cos(norm * 13 * freqMult + phase * 0.7) * 5;
-          const y = midY + wave * envelope * ampScale;
+        for (let x = 0; x <= width; x += 1.2) {
+          const u = x / width;
+          const centered = (u - 0.5) * 2; // -1..1
+          // Tight Gaussian envelope so outer 22% tapers cleanly to a flat glowing line
+          const env = Math.exp(-Math.pow(centered * 2.55, 2));
+          const vocal =
+            Math.sin(u * 46 + phase) * 14.5 +
+            Math.sin(u * 82 - phase * 1.3) * 10.5 +
+            Math.cos(u * 27 + phase * 0.65) * 6;
+          const y = midY + vocal * env * amp;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = lineWidth;
-        ctx.lineCap = 'round';
-        ctx.shadowColor = 'rgba(84, 228, 138, 0.75)';
-        ctx.shadowBlur = blur;
-        ctx.stroke();
       };
 
-      // Soft ambient secondary harmonic
-      drawStroke(1.2, 0.38, 0.85, 1.4, 8);
-      // Primary crisp luminous emerald vocal line
-      drawStroke(2.1, 0.96, 1.0, 0, 12);
+      // Pass 1: Wide soft emerald aura
+      const glowGrad = ctx.createLinearGradient(0, 0, width, 0);
+      glowGrad.addColorStop(0, 'rgba(74, 222, 128, 0)');
+      glowGrad.addColorStop(0.14, 'rgba(74, 222, 128, 0.35)');
+      glowGrad.addColorStop(0.5, 'rgba(94, 238, 148, 0.85)');
+      glowGrad.addColorStop(0.86, 'rgba(74, 222, 128, 0.35)');
+      glowGrad.addColorStop(1, 'rgba(74, 222, 128, 0)');
+
+      buildPath();
+      ctx.strokeStyle = glowGrad;
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(72, 230, 133, 0.9)';
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+
+      // Pass 2: Crisp luminous mint-white core stroke
+      const coreGrad = ctx.createLinearGradient(0, 0, width, 0);
+      coreGrad.addColorStop(0, 'rgba(210, 255, 226, 0)');
+      coreGrad.addColorStop(0.14, 'rgba(185, 250, 210, 0.55)');
+      coreGrad.addColorStop(0.5, 'rgba(232, 255, 240, 0.98)');
+      coreGrad.addColorStop(0.86, 'rgba(185, 250, 210, 0.55)');
+      coreGrad.addColorStop(1, 'rgba(210, 255, 226, 0)');
+
+      buildPath();
+      ctx.strokeStyle = coreGrad;
+      ctx.lineWidth = 1.9;
+      ctx.shadowColor = 'rgba(110, 242, 160, 0.8)';
+      ctx.shadowBlur = 6;
+      ctx.stroke();
 
       ctx.restore();
 
-      phase += muted ? 0.012 : 0.065;
+      phase += muted ? 0.01 : 0.055;
       rafId = window.requestAnimationFrame(renderWave);
     };
 

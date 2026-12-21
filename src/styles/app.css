@@ -3640,3 +3640,750 @@ img {
   transform: scale(1.08);
   background: var(--brand-green-soft);
 }
+
+/* =====================================================
+   1:1 PHOTO-EXACT PRODUCTION DESIGN PASS
+   (Matches pasted.png, pasted_2.png, pasted_3.png, pasted_5.png)
+   ===================================================== */
+
+/* 1. Symmetrical 7-Bar Brand Logo + Stacked Desktop Rail Variant */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-wave-svg {
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.brand-logo--green .brand-wave-svg {
+  color: var(--brand-green);
+}
+
+.brand-logo--stacked {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  text-align: center;
+}
+
+.brand-logo--stacked .brand-wordmark {
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* 2. Landing Page 1:1 Fidelity (pasted_3.png) */
+.landing-bg-img--mobile {
+  object-position: center 42%;
+}
+
+.landing-bg-img--pc {
+  object-position: 62% 48%;
+}
+
+.landing-bg-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 244, 0.42) 0%,
+    rgba(255, 248, 240, 0.08) 42%,
+    rgba(24, 18, 12, 0.22) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .landing-bg-scrim {
+    background: linear-gradient(
+      95deg,
+      rgba(255, 249, 242, 0.82) 0%,
+      rgba(255, 247, 238, 0.45) 42%,
+      rgba(255, 245, 234, 0.04) 74%,
+      rgba(20, 16, 12, 0.16) 100%
+    );
+  }
+}
+
+.landing-h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(3.05rem, 10.5vw, 4.55rem);
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+  color: #13171e;
+}
+
+.landing-script-row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.landing-script {
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: clamp(3.85rem, 13.5vw, 5.45rem);
+  line-height: 0.88;
+  color: #c96a3a;
+  transform: rotate(-2.2deg);
+  transform-origin: left center;
+  padding-bottom: 4px;
+}
+
+.landing-script-underline {
+  width: 96%;
+  height: 14px;
+  margin-top: -6px;
+}
+
+.landing-subtitle {
+  margin-top: 14px;
+  padding-left: 13px;
+  border-left: 2px solid #c96a3a;
+  font-size: 16px;
+  line-height: 1.42;
+  font-weight: 500;
+  color: #36302a;
+}
+
+/* 3D Rim-Lit Frosted Liquid-Glass Mode Capsules (pasted_3.png) */
+.mode-glass-pill {
+  height: 58px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 249, 0.78) 0%,
+    rgba(230, 221, 214, 0.62) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 10px 26px rgba(26, 18, 12, 0.17),
+    inset 0 2px 3px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 5px rgba(86, 68, 52, 0.1);
+  color: #1c2028;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mode-glass-pill.is-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 254, 252, 0.92) 0%,
+    rgba(242, 235, 228, 0.78) 100%
+  );
+  border-color: #ffffff;
+  box-shadow:
+    0 12px 28px rgba(24, 18, 12, 0.22),
+    inset 0 2px 4px #ffffff;
+}
+
+.mode-filled-icon {
+  color: #3a404c;
+}
+
+.landing-custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 4.5px;
+  border: 1.6px solid #262a32;
+  background: rgba(255, 255, 255, 0.35);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.landing-custom-checkbox::before {
+  content: '';
+  width: 9px;
+  height: 5.5px;
+  border-left: 2px solid #181c24;
+  border-bottom: 2px solid #181c24;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.14s ease;
+  margin-top: -1px;
+}
+
+.landing-custom-checkbox:checked {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.landing-custom-checkbox:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+
+.landing-page--dark .landing-custom-checkbox {
+  border-color: rgba(240, 245, 242, 0.85);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.landing-page--dark .landing-custom-checkbox::before {
+  border-color: #ffffff;
+}
+
+.find-cta-btn {
+  height: 58px;
+  padding: 0 28px;
+  background: linear-gradient(180deg, #252b36 0%, #191e27 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 30px rgba(15, 18, 25, 0.36);
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.landing-footer-exact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+  padding: 4px 6px 0;
+}
+
+.landing-footer-exact .avatar-stack img {
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(255, 252, 247, 0.92);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.landing-footer-exact .active-now-text {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 246, 236, 0.72) 0%,
+    rgba(255, 246, 236, 0.35) 75%,
+    rgba(255, 246, 236, 0) 100%
+  );
+  color: #161a20;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.landing-page--dark .landing-footer-exact .active-now-text {
+  background: rgba(14, 18, 22, 0.5);
+  color: #f2f6f3;
+}
+
+/* 3. Multi-Tone Watercolor Botanical Sprigs & Layered Warm Sand Hills */
+.botanical-sprig {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.botanical-sprig--tr {
+  top: 0;
+  right: 0;
+  width: 118px;
+  height: 118px;
+}
+
+.botanical-sprig--br {
+  bottom: 46px;
+  right: 0;
+  width: 142px;
+  height: 142px;
+}
+
+@media (min-width: 960px) {
+  .list-column .botanical-sprig--br {
+    bottom: 0;
+  }
+}
+
+[data-theme='dark'] .botanical-sprig {
+  opacity: 0.32;
+}
+
+.sand-hills-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 92px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sand-hill-back {
+  fill: rgba(219, 204, 182, 0.45);
+}
+
+.sand-hill-front {
+  fill: rgba(206, 189, 165, 0.55);
+}
+
+[data-theme='dark'] .sand-hill-back {
+  fill: rgba(34, 43, 39, 0.55);
+}
+
+[data-theme='dark'] .sand-hill-front {
+  fill: rgba(26, 34, 30, 0.72);
+}
+
+/* 4. Voice Call Double-Ring Mint Halo & Floating Rounded-24px Options Pop-up Card */
+.call-avatar-halo {
+  width: 146px;
+  height: 146px;
+  padding: 5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(134, 244, 174, 0.92) 0%,
+    rgba(88, 222, 138, 0.42) 72%,
+    rgba(88, 222, 138, 0.08) 100%
+  );
+  box-shadow:
+    0 0 32px rgba(84, 226, 138, 0.58),
+    0 0 0 1.5px rgba(154, 248, 188, 0.65);
+  margin-bottom: 14px;
+}
+
+.call-avatar-inner-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.86);
+  overflow: hidden;
+}
+
+.call-avatar-img {
+  border: none;
+}
+
+.smooth-wave-canvas {
+  width: 310px;
+  height: 68px;
+}
+
+.sheet-backdrop {
+  background: rgba(12, 14, 13, 0.42);
+  backdrop-filter: blur(4px);
+  padding: 14px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.call-options-floating-card {
+  width: 100%;
+  max-width: 386px;
+  background: #faf6f0;
+  color: #1c1f24;
+  border-radius: 24px;
+  padding: 6px 18px;
+  box-shadow: 0 20px 52px rgba(12, 10, 8, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  animation: slideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] .call-options-floating-card {
+  background: #232826;
+  color: #f2f5f3;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.6);
+}
+
+.popup-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 4px;
+  border-bottom: 1px solid rgba(120, 100, 78, 0.11);
+  font-size: 15px;
+  font-weight: 500;
+  color: inherit;
+  text-align: left;
+}
+
+[data-theme='dark'] .popup-row {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.popup-row:last-child {
+  border-bottom: none;
+}
+
+.popup-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.popup-row--danger {
+  color: #d93832;
+}
+
+[data-theme='dark'] .popup-row--danger {
+  color: #f0554f;
+}
+
+/* 5. Chat Inbox 1:1 Fidelity (pasted.png top-right & pasted_2.png bottom-right) */
+.chat-stage {
+  background: #f7f0e6;
+}
+
+[data-theme='dark'] .chat-stage {
+  background: #121715;
+}
+
+.chat-wallpaper {
+  opacity: 1;
+  object-fit: cover;
+  object-position: center 72%;
+}
+
+.chat-wallpaper-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(247, 240, 230, 0.94) 0%,
+    rgba(247, 240, 230, 0.8) 44%,
+    rgba(247, 240, 230, 0.16) 72%,
+    rgba(247, 240, 230, 0.04) 100%
+  );
+}
+
+[data-theme='dark'] .chat-wallpaper-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 23, 21, 0.9) 0%,
+    rgba(18, 23, 21, 0.72) 46%,
+    rgba(18, 23, 21, 0.22) 76%,
+    rgba(18, 23, 21, 0.35) 100%
+  );
+}
+
+.chat-stage .botanical-sprig {
+  z-index: 2;
+}
+
+.chat-stage .botanical-sprig--tr {
+  top: 56px;
+}
+
+.chat-stage .botanical-sprig--br {
+  bottom: 64px;
+}
+
+.chat-messages {
+  z-index: 3;
+  padding: 18px 20px 12px;
+  gap: 12px;
+}
+
+.msg-row {
+  max-width: 72%;
+}
+
+.msg-bubble {
+  padding: 10px 15px 8px;
+  border-radius: 17px;
+  box-shadow: 0 2px 10px rgba(38, 28, 16, 0.065);
+  font-size: 14.5px;
+  line-height: 1.42;
+}
+
+.msg-row--in .msg-bubble {
+  background: #faf7f2;
+  color: #1c1f24;
+  border-bottom-left-radius: 6px;
+}
+
+[data-theme='dark'] .msg-row--in .msg-bubble {
+  background: #232a26;
+  color: #f1f5f2;
+}
+
+.msg-row--out .msg-bubble {
+  background: #d8ecc7;
+  color: #1b2418;
+  border-bottom-right-radius: 6px;
+}
+
+[data-theme='dark'] .msg-row--out .msg-bubble {
+  background: #204a32;
+  color: #ebf7ef;
+}
+
+.msg-meta {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #847c71;
+}
+
+[data-theme='dark'] .msg-meta {
+  color: rgba(225, 235, 229, 0.65);
+}
+
+.msg-ticks {
+  color: #2f9653;
+}
+
+[data-theme='dark'] .msg-ticks {
+  color: #6ee79a;
+}
+
+.chat-composer-wrap {
+  z-index: 4;
+  padding: 6px 16px 16px;
+}
+
+.chat-composer {
+  height: 50px;
+  padding: 6px 7px 6px 14px;
+  background: rgba(251, 248, 243, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(32, 22, 12, 0.12);
+}
+
+.send-circle-btn {
+  width: 37px;
+  height: 37px;
+  background: #359858;
+}
+
+/* 6. Unified Native Pop-up Sheet Cards for All Modals & Dropdowns */
+.floating-dropdown-card {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  width: 212px;
+  background: #faf6f0;
+  border: 1px solid rgba(120, 100, 78, 0.14);
+  border-radius: 18px;
+  padding: 4px 14px;
+  box-shadow: 0 16px 40px rgba(20, 14, 8, 0.18);
+  z-index: 30;
+}
+
+[data-theme='dark'] .floating-dropdown-card {
+  background: #232826;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+.popup-sheet-card {
+  width: 100%;
+  max-width: 400px;
+  background: #faf6f0;
+  color: #1c1f24;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 22px 56px rgba(14, 10, 6, 0.28);
+  animation: slideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] .popup-sheet-card {
+  background: #232826;
+  color: #f2f5f3;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.popup-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 10px;
+}
+
+.popup-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.popup-head-title--danger {
+  color: #d93832;
+}
+
+.popup-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(120, 100, 78, 0.09);
+  color: inherit;
+}
+
+[data-theme='dark'] .popup-close-btn {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.popup-card-sub {
+  padding: 0 20px 12px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.popup-divider-list {
+  border-top: 1px solid rgba(120, 100, 78, 0.11);
+  border-bottom: 1px solid rgba(120, 100, 78, 0.11);
+  padding: 0 20px;
+}
+
+[data-theme='dark'] .popup-divider-list {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.popup-radio-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13.5px 0;
+  border-bottom: 1px solid rgba(120, 100, 78, 0.1);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+[data-theme='dark'] .popup-radio-row {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+.popup-radio-row:last-child {
+  border-bottom: none;
+}
+
+.popup-radio-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.6px solid rgba(120, 100, 78, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.popup-radio-circle.is-selected {
+  background: #d93832;
+  border-color: #d93832;
+  color: #ffffff;
+}
+
+.popup-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(120, 100, 78, 0.1);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.popup-info-row strong {
+  font-size: 14.5px;
+  color: var(--text-primary);
+}
+
+.popup-info-row:last-child {
+  border-bottom: none;
+}
+
+.popup-step-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(120, 100, 78, 0.1);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.popup-step-row:last-child {
+  border-bottom: none;
+}
+
+.popup-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-green-soft);
+  color: var(--brand-green);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.popup-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(120, 100, 78, 0.07);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .popup-select-row {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.popup-inline-select {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-green);
+  outline: none;
+  text-align: right;
+  cursor: pointer;
+}
+
+.popup-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px 20px 18px;
+}
+
+.popup-card-actions--single {
+  grid-template-columns: 1fr;
+}
+
+/* Desktop Left Rail Active Rounded Pill (pasted_2.png bottom-right) */
+.rail-brand {
+  padding: 4px 10px 8px;
+  width: 100%;
+}
+
+.rail-nav-btn {
+  margin: 0 -4px;
+  padding: 11px 16px;
+  border-radius: 12px;
+}
+
+.rail-nav-btn.is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 152, 88, 0.85) 0%,
+    rgba(56, 152, 88, 0.25) 100%
+  );
+}

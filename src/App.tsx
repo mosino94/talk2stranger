@@ -41,6 +41,11 @@ import {
 } from './services/realtimeClient';
 import { VoiceCallEngine } from './services/webrtc';
 import { BrandLogo } from './components/BrandLogo';
+import {
+  BotanicalSprigBottomRight,
+  BotanicalSprigTopRight,
+  WarmSandHillsFooter,
+} from './components/BotanicalDecor';
 import { LandingPage } from './components/LandingPage';
 import { InfoPageView, LandingMenuDrawer } from './components/InfoPages';
 import { SearchingScreen } from './components/SearchingScreen';
@@ -82,34 +87,6 @@ function mapRemotePeerToProfile(peer: RemotePeerProfile): StrangerProfile {
     trustScore: peer.trustScore,
   };
 }
-
-const BotanicalLeafSvg = ({ className }: { className: string }) => (
-  <svg
-    className={`botanical-accent ${className}`}
-    viewBox="0 0 120 120"
-    fill="none"
-    aria-hidden="true"
-  >
-    <path
-      d="M110 112 C86 88, 66 58, 42 14"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M84 82 C60 80, 44 68, 36 52 C56 50, 74 62, 84 82 Z"
-      fill="currentColor"
-    />
-    <path
-      d="M66 56 C44 50, 30 36, 26 20 C44 22, 60 36, 66 56 Z"
-      fill="currentColor"
-    />
-    <path
-      d="M90 66 C92 44, 102 28, 114 20 C114 40, 104 56, 90 66 Z"
-      fill="currentColor"
-    />
-  </svg>
-);
 
 export const App: React.FC = () => {
   const pwa = usePwaInstall();
@@ -845,7 +822,7 @@ export const App: React.FC = () => {
             onClick={() => setView('landing')}
             title="Back to Landing Page"
           >
-            <BrandLogo greenWave />
+            <BrandLogo greenWave stacked />
           </button>
 
           <nav className="rail-nav">
@@ -951,8 +928,9 @@ export const App: React.FC = () => {
       <section
         className={`list-column ${isMobileFullStage ? 'mobile-hidden' : ''}`}
       >
-        <BotanicalLeafSvg className="botanical-accent--tr" />
-        <BotanicalLeafSvg className="botanical-accent--br" />
+        <BotanicalSprigTopRight />
+        <BotanicalSprigBottomRight />
+        <WarmSandHillsFooter />
 
         {mainTab === 'home' && (
           <>

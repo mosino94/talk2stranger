@@ -5,7 +5,7 @@ interface IconProps {
   className?: string;
 }
 
-/** Solid Apple/WhatsApp-style filled icons matching the reference UI mockups */
+/** Exact solid native icons matching pasted.png, pasted_2.png, pasted_3.png & pasted_5.png */
 export const PhoneFilledIcon: React.FC<IconProps> = ({ size = 20, className }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
     <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" />
@@ -18,9 +18,34 @@ export const PhoneHangupFilledIcon: React.FC<IconProps> = ({ size = 24, classNam
   </svg>
 );
 
+/** Solid speech bubble with 3 crisp dots inside (exact pasted_3.png Text Chat & pasted_2.png Friends green chat button) */
 export const ChatBubbleFilledIcon: React.FC<IconProps> = ({ size = 20, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M12 3.2C6.75 3.2 2.5 6.95 2.5 11.58c0 2.42 1.17 4.6 3.05 6.13-.18 1.12-.7 2.24-1.33 3.05-.21.26-.01.64.32.62 1.62-.09 3.44-.63 4.71-1.43.88.23 1.8.35 2.75.35 5.25 0 9.5-3.75 9.5-8.37S17.25 3.2 12 3.2Z"
+      fill="currentColor"
+    />
+    <circle cx="8.3" cy="11.6" r="1.2" fill="#FFFFFF" />
+    <circle cx="12" cy="11.6" r="1.2" fill="#FFFFFF" />
+    <circle cx="15.7" cy="11.6" r="1.2" fill="#FFFFFF" />
+  </svg>
+);
+
+/** Red speech-bubble alert icon matching Report User in pasted.png & pasted_2.png call options sheet */
+export const ReportBubbleFilledIcon: React.FC<IconProps> = ({ size = 20, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v9.5A2.5 2.5 0 0 1 19 18H8.8l-4.2 3.2a.6.6 0 0 1-.96-.48V6A2.5 2.5 0 0 1 5 3.5Z"
+      fill="currentColor"
+    />
+    <rect x="11" y="6.8" width="2" height="5.4" rx="1" fill="#FFFFFF" />
+    <circle cx="12" cy="14.5" r="1.15" fill="#FFFFFF" />
+  </svg>
+);
+
+export const VideoCamFilledIcon: React.FC<IconProps> = ({ size = 20, className }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.54 1.24 4.82 3.22 6.42-.16 1.15-.69 2.34-1.35 3.19-.21.27-.02.66.32.64 1.66-.09 3.55-.65 4.86-1.48.94.25 1.93.38 2.95.38 5.52 0 10-3.92 10-8.75S17.52 3 12 3Zm-4 9.75a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
+    <path d="M15 8v8H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Zm6-1.38v8.76a.9.9 0 0 1-1.48.69L16.5 13.5v-5l3.02-2.57A.9.9 0 0 1 21 6.62Z" />
   </svg>
 );
 
@@ -54,8 +79,8 @@ export const SpeakerFilledIcon: React.FC<IconProps> = ({ size = 21, className })
   </svg>
 );
 
-export const SendFilledIcon: React.FC<IconProps> = ({ size = 18, className }) => (
+export const SendFilledIcon: React.FC<IconProps> = ({ size = 17, className }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M3.4 20.4 20.85 12.92a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91Z" />
+    <path d="M21.4 3.1a.85.85 0 0 0-.9-.12L3.1 10.6a.85.85 0 0 0 .06 1.58l6.68 2.42 2.42 6.68a.85.85 0 0 0 1.58.06l7.62-17.4a.85.85 0 0 0-.06-.84ZM10.4 13.5l6.85-6.85-5.32 8.38-.15-.15-1.38-1.38Z" />
   </svg>
 );
