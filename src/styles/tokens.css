@@ -1,42 +1,45 @@
 :root {
-  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-  --font-script: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-script: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-  /* Light Mode — Luminous Pearl-Ivory & Emerald Glass */
-  --bg-app: #F6F7F5;
+  /* Light Mode — Luxury Pearl-Alabaster & Midnight Indigo-Slate (ZERO green wash) */
+  --bg-app: #F7F6FA;
   --bg-surface: #FFFFFF;
-  --bg-surface-muted: #EEF1EE;
+  --bg-surface-muted: #EFEFF5;
   --bg-card: rgba(255, 255, 255, 0.88);
   --bg-card-solid: #FFFFFF;
-  --bg-glass: rgba(255, 255, 255, 0.62);
-  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.94);
   --bg-input: #FFFFFF;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-subtle: rgba(19, 26, 42, 0.08);
+  --border-strong: rgba(19, 26, 42, 0.16);
 
-  --text-primary: #111827;
-  --text-secondary: #4B5563;
-  --text-muted: #6B7280;
+  --text-primary: #131A2A;
+  --text-secondary: #4E5669;
+  --text-muted: #7C8496;
   --text-on-dark: #FFFFFF;
 
-  --brand-green: #16A34A;
-  --brand-green-hover: #15803D;
-  --brand-green-soft: rgba(22, 163, 74, 0.11);
-  --brand-green-glow: rgba(34, 197, 94, 0.5);
+  --brand-accent: #4F46E5;
+  --brand-accent-hover: #4338CA;
+  --brand-accent-soft: rgba(79, 70, 229, 0.1);
+  --brand-green: #16C653;
+  --brand-green-hover: #12A846;
+  --brand-green-soft: rgba(22, 198, 83, 0.12);
+  --brand-green-glow: rgba(22, 198, 83, 0.45);
   --brand-terracotta: #B4532A;
   --brand-peach: #E97D41;
   --brand-coral: #E53935;
   --brand-coral-hover: #C62828;
-  --brand-obsidian: #111419;
+  --brand-obsidian: #131A2A;
 
   --bubble-in: #FFFFFF;
-  --bubble-out: #DCFCE7;
-  --bubble-out-text: #12291A;
+  --bubble-out: #EEF0FF;
+  --bubble-out-text: #161E36;
 
-  --shadow-soft: 0 4px 18px rgba(15, 23, 42, 0.055);
-  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.09);
-  --shadow-sheet: 0 -12px 44px rgba(15, 23, 42, 0.18);
+  --shadow-soft: 0 4px 18px rgba(19, 26, 42, 0.055);
+  --shadow-card: 0 12px 32px rgba(19, 26, 42, 0.09);
+  --shadow-sheet: 0 -12px 44px rgba(19, 26, 42, 0.18);
 
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -45,29 +48,32 @@
 }
 
 [data-theme='dark'] {
-  /* Dark Mode — Deep Obsidian & Emerald Glass */
-  --bg-app: #0D0F12;
-  --bg-surface: #14161A;
-  --bg-surface-muted: #1A1A1A;
-  --bg-card: #1E1F24;
-  --bg-card-solid: #1E1F24;
-  --bg-glass: rgba(20, 22, 26, 0.72);
-  --bg-glass-strong: rgba(18, 20, 24, 0.94);
-  --bg-input: #1E1F24;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  /* Dark Mode — Deep Obsidian Glass & Luminous Indigo */
+  --bg-app: #0A0C12;
+  --bg-surface: #12151E;
+  --bg-surface-muted: #181C27;
+  --bg-card: rgba(24, 28, 39, 0.86);
+  --bg-card-solid: #181C27;
+  --bg-glass: rgba(20, 24, 34, 0.72);
+  --bg-glass-strong: rgba(18, 21, 30, 0.94);
+  --bg-input: #181C27;
+  --border-subtle: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
 
   --text-primary: #F8FAFC;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
+  --text-secondary: #A1A9BC;
+  --text-muted: #6E768A;
 
+  --brand-accent: #818CF8;
+  --brand-accent-hover: #A5B4FC;
+  --brand-accent-soft: rgba(129, 140, 248, 0.16);
   --brand-green: #22C55E;
   --brand-green-hover: #16A34A;
   --brand-green-soft: rgba(34, 197, 94, 0.16);
-  --brand-green-glow: rgba(34, 197, 94, 0.55);
+  --brand-green-glow: rgba(34, 197, 94, 0.52);
 
-  --bubble-in: #24262C;
-  --bubble-out: #28965A;
+  --bubble-in: #1E222E;
+  --bubble-out: #3B429F;
   --bubble-out-text: #FFFFFF;
 
   --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
