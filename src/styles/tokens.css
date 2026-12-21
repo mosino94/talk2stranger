@@ -1,7 +1,7 @@
 :root {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-script: 'Caveat', cursive;
+  --font-script: 'Satisfy', 'Caveat', cursive;
 
   /* Production Light Palette */
   --brand-green: #16A36A;
