@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ChevronRight,
   Download,
-  Globe2,
   Menu,
   Moon,
   Sun,
@@ -11,7 +10,6 @@ import {
 import type { MatchMode, ThemeMode, UserPreferences } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
 import { BrandLogo } from './BrandLogo';
-import { ShareFriendsCard } from './ShareFriendsCard';
 import { ChatBubbleFilledIcon, PhoneFilledIcon } from './NativeIcons';
 
 interface LandingPageProps {
@@ -52,20 +50,37 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   return (
     <div
-      className={`landing-page-v2 ${isDark ? 'landing-page-v2--dark' : 'landing-page-v2--light'}`}
+      className={`landing-editorial ${isDark ? 'landing-editorial--dark' : 'landing-editorial--light'}`}
       id="landing-page"
     >
-      {/* Pure Animated Silk-Aurora Background (Zero photo clutter!) */}
-      <div className="landing-aurora-bg" aria-hidden="true">
-        <span className="aurora-orb aurora-orb--1" />
-        <span className="aurora-orb aurora-orb--2" />
-        <span className="aurora-orb aurora-orb--3" />
-        <span className="aurora-orb aurora-orb--4" />
-        <div className="aurora-mesh-overlay" />
+      {/* Full-Bleed Editorial Day / Night Boardwalk Photography */}
+      <div className="landing-editorial-bg" aria-hidden="true">
+        {isDark ? (
+          <img
+            src={APP_IMAGES.heroDark}
+            alt=""
+            className="landing-editorial-img landing-editorial-img--dark"
+          />
+        ) : (
+          <>
+            <img
+              src={APP_IMAGES.heroPc}
+              alt=""
+              className="landing-editorial-img landing-editorial-img--pc"
+            />
+            <img
+              src={APP_IMAGES.heroMobile}
+              alt=""
+              className="landing-editorial-img landing-editorial-img--mobile"
+            />
+          </>
+        )}
+        <div className="landing-editorial-scrim" />
+        {isDark && <div className="landing-night-emerald-aura" />}
       </div>
 
-      {/* Top Glass Header — Exact Logo & Online Pill (pasted.png) */}
-      <header className="landing-v2-nav">
+      {/* Top Glass Header — Exact pasted.png Logo & Online Pills + Day/Night Switch */}
+      <header className="landing-v2-nav landing-editorial-nav">
         <div className="landing-v2-left-cluster">
           <div className="landing-brand-pill-v2">
             <BrandLogo />
@@ -83,12 +98,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="landing-v2-actions">
           <button
             type="button"
-            className="landing-v2-icon-btn landing-v2-theme-btn"
-            aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            id="btn-landing-theme-toggle"
+            className="landing-v2-icon-btn landing-editorial-theme-btn"
+            aria-label={isDark ? 'Switch to Day Mode' : 'Switch to Night Mode'}
+            title={isDark ? 'Switch to Day Mode' : 'Switch to Night Mode'}
             onClick={onToggleTheme}
           >
-            {isDark ? <Sun size={16} strokeWidth={2} /> : <Moon size={16} strokeWidth={2} />}
+            {isDark ? <Sun size={16} strokeWidth={1.9} /> : <Moon size={16} strokeWidth={1.9} />}
           </button>
 
           <button
@@ -98,7 +114,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             aria-label="Install App"
             onClick={onOpenInstallModal}
           >
-            <Download size={14} strokeWidth={2.2} />
+            <Download size={14} strokeWidth={2.1} />
             <span>Install App</span>
           </button>
 
@@ -109,86 +125,78 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             aria-label="Open menu"
             onClick={onOpenMenuDrawer}
           >
-            <Menu size={18} strokeWidth={2.1} />
+            <Menu size={18} strokeWidth={2} />
           </button>
         </div>
       </header>
 
-      {/* Main Responsive 2-Column Editorial Grid (Mobile / Tablet / PC) */}
-      <main className="landing-v2-main">
-        {/* Left Column: Hero Copy + Controls */}
-        <div className="landing-v2-hero">
-          <div className="landing-v2-kicker">
-            <Globe2 size={13} strokeWidth={2.1} />
-            <span>Anonymous · Instant · Worldwide</span>
-          </div>
+      {/* Beloved Single-Focus Full-Bleed Editorial Hero */}
+      <main className="landing-editorial-main">
+        <div className="landing-editorial-col">
+          <section className="landing-editorial-copy">
+            <h1 className="landing-light-h1">
+              Meet a
+              <br />
+              Stranger
+            </h1>
 
-          <h1 className="landing-v2-h1">
-            Real Voices.
-            <br />
-            New Worlds.
-          </h1>
+            <div className="landing-light-italic-wrap">
+              <span className="landing-light-italic">Anytime.</span>
+              <svg
+                className="landing-light-underline"
+                viewBox="0 0 220 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 12.5C68 5.8 148 3.2 216 5.5"
+                  stroke={isDark ? '#4ADE80' : '#B55D3C'}
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  opacity={isDark ? 0.9 : 0.85}
+                />
+              </svg>
+            </div>
 
-          <div className="landing-v2-accent-wrap">
-            <span className="landing-v2-italic">Instantly.</span>
-            <svg
-              className="landing-v2-underline"
-              viewBox="0 0 260 18"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 13.5C72 5.5 170 3.2 256 7"
-                stroke="url(#heroLineGrad)"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-              <defs>
-                <linearGradient id="heroLineGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor={isDark ? '#818CF8' : '#4F46E5'} />
-                  <stop offset="55%" stopColor={isDark ? '#C084FC' : '#7C3AED'} />
-                  <stop offset="100%" stopColor={isDark ? '#FDBA74' : '#E11D48'} stopOpacity="0.85" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
+            <p className="landing-light-sub">
+              Voice call or chat —
+              <br />
+              just one click away.
+            </p>
+          </section>
 
-          <p className="landing-v2-subtitle">
-            Spark a genuine voice call or live chat — one tap, zero sign-up.
-          </p>
-
-          <section className="landing-v2-controls" aria-label="Start Matching">
-            {/* Glossy Frosted Mode Pills (Classy Midnight Navy / Indigo Accent) */}
-            <div className="mode-pills-v2">
+          <section className="landing-editorial-controls" aria-label="Start Matching">
+            {/* Frosted Liquid-Glass Mode Pills */}
+            <div className="mode-pills-editorial">
               <button
                 type="button"
                 id="btn-mode-voice"
-                className={`mode-pill-v2 ${selectedMode === 'voice' ? 'is-active' : ''}`}
+                className={`mode-pill-editorial ${selectedMode === 'voice' ? 'is-active' : ''}`}
                 onClick={() => onSelectMode('voice')}
               >
-                <span className="mode-pill-v2-left">
-                  <PhoneFilledIcon size={19} className="mode-v2-icon" />
+                <span className="mode-pill-editorial-left">
+                  <PhoneFilledIcon size={19} className="mode-ed-icon" />
                   <span>Voice Call</span>
                 </span>
-                <ChevronRight size={16} strokeWidth={2} opacity={0.6} />
+                <ChevronRight size={15} strokeWidth={1.9} opacity={0.62} />
               </button>
 
               <button
                 type="button"
                 id="btn-mode-chat"
-                className={`mode-pill-v2 ${selectedMode === 'chat' ? 'is-active' : ''}`}
+                className={`mode-pill-editorial ${selectedMode === 'chat' ? 'is-active' : ''}`}
                 onClick={() => onSelectMode('chat')}
               >
-                <span className="mode-pill-v2-left">
-                  <ChatBubbleFilledIcon size={20} className="mode-v2-icon" />
+                <span className="mode-pill-editorial-left">
+                  <ChatBubbleFilledIcon size={20} className="mode-ed-icon" />
                   <span>Text Chat</span>
                 </span>
-                <ChevronRight size={16} strokeWidth={2} opacity={0.6} />
+                <ChevronRight size={15} strokeWidth={1.9} opacity={0.62} />
               </button>
             </div>
 
             {/* Clean Consent Checkboxes */}
-            <div className="consent-row-v2">
+            <div className="consent-row-editorial">
               <label className="consent-check">
                 <input
                   type="checkbox"
@@ -224,26 +232,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </label>
             </div>
 
-            {/* Primary CTA Button */}
+            {/* Primary Find Stranger Pill (Night Mode = Glowing WhatsApp/iPhone Emerald Call Look!) */}
             <button
               type="button"
               id="btn-find-stranger"
-              className="find-cta-v2"
+              className={`find-cta-editorial ${isDark ? 'find-cta-editorial--glow' : ''}`}
               disabled={!canStart}
               onClick={onStartMatching}
             >
               <span>Find Stranger</span>
-              <ArrowRight size={18} strokeWidth={2.2} />
+              <ArrowRight size={18} strokeWidth={2} />
             </button>
 
-            {/* Restored Active Members Row (1,262+ active now) */}
-            <div className="active-now-row-v2">
+            {/* Clean Restored Active Members Row */}
+            <div className="active-now-editorial">
               <div className="avatar-stack">
                 <img src={APP_IMAGES.avatar2} alt="Active member" />
                 <img src={APP_IMAGES.avatar1} alt="Active member" />
                 <img src={APP_IMAGES.avatar4} alt="Active member" />
               </div>
-              <span className="active-now-label-v2">
+              <span className="active-now-ed-text">
                 <span className="online-halo-dot" aria-hidden="true">
                   <span className="online-halo-core" />
                 </span>
@@ -252,49 +260,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </section>
         </div>
-
-        {/* Right Column: Glossy Live Voice Card + Custom SVG ShareFriendsCard */}
-        <aside className="landing-v2-visual" aria-label="Community preview">
-          <div className="hero-glass-stage-card">
-            <div className="stage-card-head">
-              <span className="stage-card-chip">
-                <span className="online-halo-dot" aria-hidden="true">
-                  <span className="online-halo-core" />
-                </span>
-                <span>Live HD Voice</span>
-              </span>
-              <span className="stage-card-meta">140+ countries</span>
-            </div>
-
-            {/* Subtle Animated Equalizer Wave Orb */}
-            <div className="stage-card-orb" aria-hidden="true">
-              <div className="stage-orb-ring stage-orb-ring--2" />
-              <div className="stage-orb-ring stage-orb-ring--1" />
-              <div className="stage-orb-eq">
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-
-            <div className="stage-card-footer">
-              <div className="stage-card-avatar-pair">
-                <img src={APP_IMAGES.avatar1} alt="" />
-                <img src={APP_IMAGES.avatar3} alt="" />
-              </div>
-              <div className="stage-card-caption">
-                <strong>Crystal-clear private calls</strong>
-                <span>Zero logs · Encrypted peer audio</span>
-              </div>
-            </div>
-          </div>
-
-          <ShareFriendsCard />
-        </aside>
       </main>
     </div>
   );

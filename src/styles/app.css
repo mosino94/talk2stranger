@@ -7990,3 +7990,561 @@ body,
 .landing-page-v2::-webkit-scrollbar {
   display: none;
 }
+
+/* =====================================================
+   REVISED STEP 1: BELOVED FULL-BLEED EDITORIAL LANDING
+   (Day Pearl-Warm vs. Night WhatsApp/iPhone Emerald Glow)
+   + LIGHT AIRY TYPOGRAPHY + LIVE SWIPING CARD DECK
+   ===================================================== */
+
+.landing-editorial {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+.landing-editorial--light {
+  background: #F6F1E9;
+  color: #151A22;
+}
+
+.landing-editorial--dark {
+  background: #080C10;
+  color: #F4F7F9;
+}
+
+.landing-editorial-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.landing-editorial-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.landing-editorial-img--pc {
+  display: none;
+  object-position: 55% center;
+}
+
+.landing-editorial-img--mobile {
+  display: block;
+  object-position: 58% center;
+}
+
+.landing-editorial-img--dark {
+  display: block;
+  object-position: 58% center;
+}
+
+@media (min-width: 768px) {
+  .landing-editorial-img--pc {
+    display: block;
+  }
+  .landing-editorial-img--mobile {
+    display: none;
+  }
+}
+
+.landing-editorial-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 242, 0.72) 0%,
+    rgba(255, 248, 238, 0.28) 45%,
+    rgba(18, 16, 14, 0.22) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .landing-editorial-scrim {
+    background: linear-gradient(
+      95deg,
+      rgba(255, 251, 244, 0.9) 0%,
+      rgba(255, 249, 240, 0.6) 44%,
+      rgba(255, 248, 238, 0.08) 76%,
+      rgba(16, 14, 12, 0.06) 100%
+    );
+  }
+}
+
+.landing-editorial--dark .landing-editorial-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 15, 0.78) 0%,
+    rgba(7, 11, 15, 0.36) 45%,
+    rgba(6, 12, 11, 0.68) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .landing-editorial--dark .landing-editorial-scrim {
+    background: linear-gradient(
+      96deg,
+      rgba(7, 11, 15, 0.88) 0%,
+      rgba(7, 11, 15, 0.56) 46%,
+      rgba(7, 11, 15, 0.14) 80%,
+      rgba(6, 10, 14, 0.26) 100%
+    );
+  }
+}
+
+.landing-night-emerald-aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 24% 72%,
+    rgba(37, 211, 102, 0.14) 0%,
+    rgba(37, 211, 102, 0) 48%
+  );
+  pointer-events: none;
+}
+
+/* Dark pills match pasted.png transparent glass blur */
+.landing-editorial--dark .landing-brand-pill-v2,
+.landing-editorial--dark .online-pill-v2,
+.landing-editorial--dark .install-pill-v2,
+.landing-editorial--dark .landing-v2-icon-btn {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F4F7F9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.landing-editorial--dark .online-pill-word {
+  color: #A7B3BE;
+}
+
+/* Always show theme toggle cleanly on mobile & desktop */
+.landing-editorial-theme-btn {
+  display: inline-flex !important;
+}
+
+@media (max-width: 639px) {
+  .landing-editorial-nav {
+    padding: 12px 10px !important;
+    gap: 4px !important;
+  }
+
+  .landing-editorial-nav .landing-v2-left-cluster {
+    gap: 5px !important;
+  }
+
+  .landing-editorial-nav .landing-brand-pill-v2 {
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+  }
+
+  .landing-editorial-nav .landing-brand-pill-v2 .brand-wave-svg {
+    width: 17px !important;
+    height: 14px !important;
+  }
+
+  .landing-editorial-nav .online-pill-v2 {
+    padding: 5px 7px !important;
+    font-size: 10.5px !important;
+    gap: 4px !important;
+  }
+
+  .landing-editorial-nav .online-pill-word {
+    display: none;
+  }
+
+  .landing-editorial-nav .landing-v2-actions {
+    gap: 4px !important;
+  }
+
+  .landing-editorial-nav .install-pill-v2,
+  .landing-editorial-nav .landing-v2-icon-btn {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+  }
+}
+
+/* Single-Focus Full-Bleed Hero Layout */
+.landing-editorial-main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 22px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .landing-editorial-main {
+    justify-content: center;
+    padding: 24px 48px 48px;
+  }
+}
+
+.landing-editorial-col {
+  width: 100%;
+  max-width: 440px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .landing-editorial-col {
+    flex: initial;
+    justify-content: center;
+    gap: 28px;
+  }
+}
+
+.landing-editorial-copy {
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .landing-editorial-copy {
+    margin-top: 0;
+  }
+}
+
+/* Lighter, Airier Classy Typography */
+.landing-light-h1 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(42px, 11vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #151A22;
+}
+
+.landing-editorial--dark .landing-light-h1 {
+  color: #F4F7F9;
+  font-weight: 400;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.36);
+}
+
+.landing-light-italic-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 2px;
+}
+
+.landing-light-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(46px, 12vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #B55D3C;
+}
+
+.landing-editorial--dark .landing-light-italic {
+  color: #4ADE80;
+  text-shadow: 0 0 28px rgba(37, 211, 102, 0.32);
+}
+
+.landing-light-underline {
+  width: min(215px, 60vw);
+  height: 14px;
+  margin-top: -2px;
+}
+
+.landing-light-sub {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: #3D4450;
+}
+
+.landing-editorial--dark .landing-light-sub {
+  color: #C7D1DA;
+}
+
+/* Controls Block */
+.landing-editorial-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+@media (min-width: 768px) {
+  .landing-editorial-controls {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
+.mode-pills-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mode-pill-editorial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 22px rgba(21, 26, 34, 0.08);
+  color: #151A22;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+
+.mode-pill-editorial-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-pill-editorial.is-active {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #151A22;
+}
+
+.landing-editorial--dark .mode-pill-editorial {
+  background: rgba(20, 26, 32, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F4F7F9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.landing-editorial--dark .mode-pill-editorial.is-active {
+  background: rgba(37, 211, 102, 0.16);
+  border-color: rgba(37, 211, 102, 0.62);
+}
+
+.landing-editorial--dark .mode-pill-editorial.is-active .mode-ed-icon {
+  color: #25D366;
+}
+
+.consent-row-editorial {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #1F2630;
+}
+
+.landing-editorial--dark .consent-row-editorial {
+  background: rgba(15, 21, 26, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #D2DBE2;
+}
+
+.landing-editorial--dark .link-underline {
+  color: #4ADE80;
+  text-decoration-color: rgba(74, 222, 128, 0.55);
+}
+
+.landing-editorial--light .link-underline {
+  color: #151A22;
+  text-decoration-color: rgba(21, 26, 34, 0.45);
+}
+
+/* Primary Find Stranger Button */
+.find-cta-editorial {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1E242E 0%, #11161E 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  box-shadow: 0 14px 30px rgba(17, 22, 30, 0.24);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.find-cta-editorial:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.find-cta-editorial:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Night Mode: WhatsApp / iPhone Glowing Green Calling Aura */
+@keyframes whatsappGreenGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 rgba(37, 211, 102, 0.48),
+      0 10px 28px rgba(37, 211, 102, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(37, 211, 102, 0),
+      0 14px 38px rgba(37, 211, 102, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+}
+
+.find-cta-editorial--glow {
+  background: linear-gradient(135deg, #25D366 0%, #16A34A 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  animation: whatsappGreenGlow 2.4s ease-in-out infinite;
+}
+
+.active-now-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.landing-editorial--dark .active-now-editorial {
+  background: rgba(15, 21, 26, 0.68);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.active-now-editorial .avatar-stack img {
+  width: 24px;
+  height: 24px;
+  border-color: #FFFFFF;
+}
+
+.landing-editorial--dark .active-now-editorial .avatar-stack img {
+  border-color: #0B1014;
+}
+
+.active-now-ed-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #3D4450;
+}
+
+.active-now-ed-text strong {
+  color: #151A22;
+  font-weight: 600;
+}
+
+.landing-editorial--dark .active-now-ed-text {
+  color: #C7D1DA;
+}
+
+.landing-editorial--dark .active-now-ed-text strong {
+  color: #FFFFFF;
+}
+
+/* --- Continuous Live Swiping Card Deck (SearchingScreen) --- */
+.swipe-deck-card {
+  position: absolute;
+  width: 192px;
+  height: 224px;
+  border-radius: 24px;
+  padding: 13px 13px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 250, 244, 0.48) 100%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1.4px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 20px 44px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  will-change: transform, opacity;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.46s ease;
+}
+
+.searching-stage--dark .swipe-deck-card {
+  background: linear-gradient(155deg, rgba(24, 34, 41, 0.86) 0%, rgba(15, 21, 26, 0.74) 100%);
+  border-color: rgba(37, 211, 102, 0.32);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.swipe-deck-card--back {
+  z-index: 2;
+  opacity: 0.62;
+  transform: translate(-34px, 6px) rotate(-12deg) scale(0.9);
+}
+
+.swipe-deck-card--mid {
+  z-index: 3;
+  opacity: 0.84;
+  transform: translate(-14px, 2px) rotate(-5deg) scale(0.95);
+}
+
+.swipe-deck-card--front {
+  z-index: 4;
+  opacity: 1;
+  transform: translate(12px, -2px) rotate(4deg) scale(1);
+}
+
+/* Live Smooth Swipe-Out & Deck Promote Animation */
+.swipe-deck-card--front.is-swiping-out {
+  transform: translate(185px, -22px) rotate(21deg) scale(0.92);
+  opacity: 0;
+}
+
+.swipe-deck-card--mid.is-promoting-front {
+  z-index: 4;
+  opacity: 1;
+  transform: translate(12px, -2px) rotate(4deg) scale(1);
+}
+
+.swipe-deck-card--back.is-promoting-mid {
+  z-index: 3;
+  opacity: 0.84;
+  transform: translate(-14px, 2px) rotate(-5deg) scale(0.95);
+}
