@@ -2,18 +2,21 @@ import React, { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BarChart2,
+  Bell,
   BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Clock,
+  Download,
   FileText,
   Globe,
   HelpCircle,
-  Info,
   Lock,
   Mail,
   Moon,
-  Newspaper,
+  Shield,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -30,14 +33,17 @@ import {
 import { BrandLogo } from './BrandLogo';
 
 /* =====================================================
-   LANDING 3-LINE SLIDE-OVER NAVIGATION DRAWER
+   LANDING 3-LINE FLOATING GLOSSY POPOVER CARD (1:1 pasted_2.png)
    ===================================================== */
 interface LandingMenuDrawerProps {
   open: boolean;
   theme: ThemeMode;
+  notificationsOn?: boolean;
   onClose: () => void;
   onOpenPage: (slug: InfoPageSlug) => void;
   onToggleTheme: () => void;
+  onToggleNotifications?: () => void;
+  onOpenInstallModal?: () => void;
   onStartTalking: () => void;
   onOpenAppHome: () => void;
 }
@@ -45,184 +51,200 @@ interface LandingMenuDrawerProps {
 export const LandingMenuDrawer: React.FC<LandingMenuDrawerProps> = ({
   open,
   theme,
+  notificationsOn = true,
   onClose,
   onOpenPage,
   onToggleTheme,
+  onToggleNotifications,
+  onOpenInstallModal,
   onStartTalking,
   onOpenAppHome,
 }) => {
   if (!open) return null;
 
-  const primaryNav: {
-    slug: InfoPageSlug;
-    label: string;
-    desc: string;
-    icon: React.ReactNode;
-    badge?: string;
-  }[] = [
-    {
-      slug: 'how-it-works',
-      label: 'Features',
-      desc: 'Voice calls, live chat & interest matching',
-      icon: <Sparkles size={17} strokeWidth={1.8} />,
-    },
-    {
-      slug: 'blog',
-      label: 'Blog & Updates',
-      desc: 'Latest releases, tips & community stories',
-      icon: <Newspaper size={17} strokeWidth={1.8} />,
-      badge: 'New',
-    },
-    {
-      slug: 'safety',
-      label: 'Safety Center',
-      desc: '18+ standards, moderation & privacy controls',
-      icon: <ShieldCheck size={17} strokeWidth={1.8} />,
-    },
-    {
-      slug: 'faq',
-      label: 'Help & FAQ',
-      desc: 'Answers about calls, anonymity & app setup',
-      icon: <HelpCircle size={17} strokeWidth={1.8} />,
-    },
-    {
-      slug: 'about',
-      label: 'About Us',
-      desc: 'Our story & global community mission',
-      icon: <Info size={17} strokeWidth={1.8} />,
-    },
-    {
-      slug: 'contact',
-      label: 'Contact & Support',
-      desc: 'Get help, share feedback or report issues',
-      icon: <Mail size={17} strokeWidth={1.8} />,
-    },
-  ];
-
   return (
     <div
-      className="drawer-overlay"
+      className="popover-overlay"
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
       onClick={onClose}
     >
-      <aside
-        className="landing-drawer"
+      <div
+        className="landing-popover"
         id="landing-menu-drawer"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="drawer-header">
-          <BrandLogo greenWave />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label="Toggle theme"
-              title={theme === 'dark' ? 'Switch to Warm Sunset' : 'Switch to Night Lake'}
-              onClick={onToggleTheme}
-            >
-              {theme === 'dark' ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
-            </button>
-            <button
-              type="button"
-              id="btn-close-drawer"
-              className="icon-btn"
-              aria-label="Close menu"
-              onClick={onClose}
-            >
-              <X size={17} strokeWidth={1.8} />
-            </button>
-          </div>
-        </div>
+        {/* Top Inset Workspace Card (exact pasted_2.png style) */}
+        <button
+          type="button"
+          className="popover-inset-card"
+          onClick={() => {
+            onClose();
+            onOpenAppHome();
+          }}
+        >
+          <span className="popover-inset-left">
+            <span className="popover-status-dot" />
+            <span className="popover-inset-meta">
+              <span className="popover-inset-kicker">Live Workspace</span>
+              <span className="popover-inset-title">Friends &amp; History</span>
+            </span>
+          </span>
+          <ChevronRight size={17} strokeWidth={2} className="popover-chevron" />
+        </button>
 
-        <div className="drawer-body">
-          <div className="drawer-list">
-            {primaryNav.map((item) => (
-              <button
-                key={item.slug}
-                type="button"
-                id={`drawer-link-${item.slug}`}
-                className="drawer-item"
-                onClick={() => {
-                  onClose();
-                  onOpenPage(item.slug);
-                }}
-              >
-                <span className="drawer-item-icon">{item.icon}</span>
-                <span className="drawer-item-text">
-                  <span className="drawer-item-label">
-                    {item.label}
-                    {item.badge && (
-                      <span className="drawer-badge">{item.badge}</span>
-                    )}
-                  </span>
-                  <span className="drawer-item-desc">{item.desc}</span>
-                </span>
-                <ChevronRight size={16} opacity={0.45} />
-              </button>
-            ))}
-          </div>
-        </div>
+        <div className="popover-divider" />
 
-        <div className="drawer-footer">
+        {/* Quick Controls Group */}
+        <div className="popover-group">
           <button
             type="button"
-            className="btn-green-pill"
-            style={{ width: '100%', padding: '12px 16px' }}
-            onClick={() => {
-              onClose();
-              onStartTalking();
-            }}
+            className="popover-row"
+            onClick={onToggleTheme}
           >
-            Start Talking →
+            {theme === 'dark' ? (
+              <Sun size={18} strokeWidth={1.85} />
+            ) : (
+              <Moon size={18} strokeWidth={1.85} />
+            )}
+            <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
+
           <button
             type="button"
-            className="btn-outline-pill"
-            style={{ width: '100%', padding: '10px 16px', fontSize: 13 }}
+            className="popover-row"
             onClick={() => {
-              onClose();
-              onOpenAppHome();
+              onToggleNotifications?.();
             }}
           >
-            Open Friends &amp; History
+            <Bell size={18} strokeWidth={1.85} />
+            <span>
+              {notificationsOn ? 'Notifications On' : 'Enable Notifications'}
+            </span>
           </button>
-          <div className="drawer-legal-links">
-            <button
-              type="button"
-              id="drawer-link-terms"
-              onClick={() => {
-                onClose();
-                onOpenPage('terms');
-              }}
-            >
-              Terms
-            </button>
-            <span>·</span>
-            <button
-              type="button"
-              id="drawer-link-privacy"
-              onClick={() => {
-                onClose();
-                onOpenPage('privacy');
-              }}
-            >
-              Privacy Policy
-            </button>
-            <span>·</span>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenPage('safety');
-              }}
-            >
-              Guidelines
-            </button>
-          </div>
+
+          <button
+            type="button"
+            className="popover-row"
+            onClick={() => {
+              onClose();
+              if (onOpenInstallModal) {
+                onOpenInstallModal();
+              } else {
+                onStartTalking();
+              }
+            }}
+          >
+            <Download size={18} strokeWidth={1.85} />
+            <span>Install App</span>
+          </button>
         </div>
-      </aside>
+
+        <div className="popover-divider" />
+
+        {/* Underlined Site Pages Group (mapped to real site topics) */}
+        <div className="popover-group">
+          <button
+            type="button"
+            id="drawer-link-safety"
+            className="popover-row popover-row--link"
+            onClick={() => {
+              onClose();
+              onOpenPage('safety');
+            }}
+          >
+            <Shield size={18} strokeWidth={1.85} />
+            <span>Safety &amp; Guide</span>
+          </button>
+
+          <button
+            type="button"
+            id="drawer-link-how-it-works"
+            className="popover-row popover-row--link"
+            onClick={() => {
+              onClose();
+              onOpenPage('how-it-works');
+            }}
+          >
+            <BarChart2 size={18} strokeWidth={1.85} />
+            <span>Features &amp; Transparency</span>
+          </button>
+
+          <button
+            type="button"
+            id="drawer-link-blog"
+            className="popover-row popover-row--link"
+            onClick={() => {
+              onClose();
+              onOpenPage('blog');
+            }}
+          >
+            <Clock size={18} strokeWidth={1.85} />
+            <span>What&apos;s New</span>
+          </button>
+
+          <button
+            type="button"
+            id="drawer-link-faq"
+            className="popover-row popover-row--link"
+            onClick={() => {
+              onClose();
+              onOpenPage('faq');
+            }}
+          >
+            <HelpCircle size={18} strokeWidth={1.85} />
+            <span>Help &amp; FAQ</span>
+          </button>
+        </div>
+
+        {/* Subtle Legal & Support Strip */}
+        <div className="popover-legal-strip">
+          <button
+            type="button"
+            id="drawer-link-about"
+            onClick={() => {
+              onClose();
+              onOpenPage('about');
+            }}
+          >
+            About
+          </button>
+          <span>·</span>
+          <button
+            type="button"
+            id="drawer-link-terms"
+            onClick={() => {
+              onClose();
+              onOpenPage('terms');
+            }}
+          >
+            Terms
+          </button>
+          <span>·</span>
+          <button
+            type="button"
+            id="drawer-link-privacy"
+            onClick={() => {
+              onClose();
+              onOpenPage('privacy');
+            }}
+          >
+            Privacy
+          </button>
+          <span>·</span>
+          <button
+            type="button"
+            id="drawer-link-contact"
+            onClick={() => {
+              onClose();
+              onOpenPage('contact');
+            }}
+          >
+            Contact
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

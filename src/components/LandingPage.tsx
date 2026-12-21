@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Download,
   Menu,
+  ShieldCheck,
 } from 'lucide-react';
 import type { MatchMode, ThemeMode, UserPreferences } from '../types/app';
 import { APP_IMAGES } from '../assets/images';
@@ -50,14 +51,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       className={`landing-page ${isDark ? 'landing-page--dark' : ''}`}
       id="landing-page"
     >
-      {/* Exact Golden-Hour Sunset Pier Photography */}
+      {/* Editorial Architectural Coastal Terrace Photography (Light & Dark) */}
       <div className="landing-bg" aria-hidden="true">
         {isDark ? (
           <img
-            src={APP_IMAGES.lakeDark}
+            src={APP_IMAGES.heroDark}
             alt=""
-            className="landing-bg-img"
-            style={{ objectPosition: 'center 65%' }}
+            className="landing-bg-img landing-bg-img--dark"
           />
         ) : (
           <>
@@ -76,10 +76,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="landing-bg-scrim" />
       </div>
 
-      {/* Top Navigation Bar (1:1 match to pasted_3.png) */}
+      {/* Top Glass Header — Frosted Blur Logo Pill + Top Blurred Online Pill */}
       <header className="landing-nav">
         <div className="landing-brand-pill">
-          <BrandLogo greenWave={isDark} />
+          <BrandLogo greenWave />
         </div>
 
         <div className="online-inline-stat" aria-live="polite">
@@ -110,7 +110,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </header>
 
-      {/* Main Hero & Quick Match Controls (1:1 match to pasted_3.png) */}
+      {/* Main Hero & Quick Match Controls */}
       <main className="landing-main">
         <div className="landing-hero-col">
           <section className="landing-headline-wrap">
@@ -121,38 +121,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </h1>
 
             <div className="landing-script-row">
-              <span className="landing-script">
-                Anytime.
-                <svg
-                  className="landing-script-underline"
-                  viewBox="0 0 240 20"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 15.5C68 8.5 156 5.2 232 3.8"
-                    stroke={isDark ? '#E8925A' : '#CB6A3A'}
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <svg
-                className="landing-heart"
-                width="24"
-                height="24"
-                viewBox="0 0 28 28"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M14.2 22.8C14.2 22.8 5.2 17.2 5.4 10.6C5.5 7.7 7.8 5.4 10.5 5.5C12.4 5.6 13.8 6.8 14.3 8.3C15.1 6.7 16.7 5.4 18.7 5.5C21.5 5.6 23.6 8 23.4 11C23.1 17.4 14.2 22.8 14.2 22.8Z"
-                  stroke={isDark ? '#E8925A' : '#CB6A3A'}
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <span className="landing-script">Anytime.</span>
+              <span className="landing-accent-dot" aria-hidden="true" />
             </div>
 
             <p className="landing-subtitle">
@@ -163,7 +133,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </section>
 
           <section className="landing-controls-block" aria-label="Start Matching">
-            {/* 3D Rim-Lit Frosted Liquid-Glass Capsules (exact pasted_3.png) */}
+            {/* Glossy Liquid-Glass Mode Pills */}
             <div className="mode-pills-row">
               <button
                 type="button"
@@ -172,10 +142,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => onSelectMode('voice')}
               >
                 <span className="mode-glass-left">
-                  <PhoneFilledIcon size={22} className="mode-filled-icon" />
+                  <PhoneFilledIcon size={20} className="mode-filled-icon" />
                   <span>Voice Call</span>
                 </span>
-                <ChevronRight size={17} strokeWidth={2} opacity={0.72} />
+                <ChevronRight size={16} strokeWidth={2.1} opacity={0.7} />
               </button>
 
               <button
@@ -185,14 +155,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => onSelectMode('chat')}
               >
                 <span className="mode-glass-left">
-                  <ChatBubbleFilledIcon size={23} className="mode-filled-icon" />
+                  <ChatBubbleFilledIcon size={21} className="mode-filled-icon" />
                   <span>Text Chat</span>
                 </span>
-                <ChevronRight size={17} strokeWidth={2} opacity={0.72} />
+                <ChevronRight size={16} strokeWidth={2.1} opacity={0.7} />
               </button>
             </div>
 
-            {/* Clean Rounded-Square Checkboxes over Soft Warm Blur (exact pasted_3.png) */}
+            {/* Clean Consent Checkboxes */}
             <div className="consent-row-bare">
               <label className="consent-check">
                 <input
@@ -229,7 +199,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </label>
             </div>
 
-            {/* Deep Charcoal-Navy Pill Button (exact pasted_3.png) */}
+            {/* Glossy Obsidian / Emerald Primary CTA */}
             <button
               type="button"
               id="btn-find-stranger"
@@ -238,19 +208,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={onStartMatching}
             >
               <span>Find Stranger</span>
-              <ArrowRight size={19} strokeWidth={2} />
+              <ArrowRight size={18} strokeWidth={2.2} />
             </button>
 
-            {/* Bottom Active Members Row (exact pasted_3.png) */}
-            <div className="landing-footer-exact">
+            {/* Clean International Trust Row (no duplicate online pill!) */}
+            <div className="landing-trust-row">
               <div className="avatar-stack">
-                <img src={APP_IMAGES.avatar2} alt="Active member" />
-                <img src={APP_IMAGES.avatar1} alt="Active member" />
-                <img src={APP_IMAGES.avatar4} alt="Active member" />
+                <img src={APP_IMAGES.avatar2} alt="Member" />
+                <img src={APP_IMAGES.avatar1} alt="Member" />
+                <img src={APP_IMAGES.avatar4} alt="Member" />
               </div>
-              <span className="active-now-text">
-                <span className="online-dot" />
-                {onlineCount.toLocaleString()} active now
+              <span className="landing-trust-text">
+                <ShieldCheck size={14} className="landing-trust-icon" />
+                <span>Encrypted HD voice · Zero sign-up · 140+ countries</span>
               </span>
             </div>
           </section>

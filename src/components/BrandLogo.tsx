@@ -7,8 +7,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Exact 7-element symmetrical soundwave logo from pasted.png, pasted_2.png & pasted_3.png
- * (outer dots + stepped rounded vertical bars + crisp Talk2Stranger wordmark).
+ * Exact symmetrical 7-element soundwave logo (dot · short · med · tall · med · short · dot)
+ * matching pasted.png.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   greenWave = false,
@@ -23,18 +23,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     >
       <svg
         className="brand-wave-svg"
-        width={stacked ? 30 : 23}
-        height={stacked ? 26 : 20}
-        viewBox="0 0 28 24"
+        width={stacked ? 32 : 26}
+        height={stacked ? 26 : 21}
+        viewBox="0 0 30 24"
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="2" cy="12" r="1.45" fill="currentColor" opacity="0.85" />
-        <rect x="5.6" y="7.5" width="2.4" height="9" rx="1.2" fill="currentColor" />
-        <rect x="10" y="4.5" width="2.5" height="15" rx="1.25" fill="currentColor" />
-        <rect x="14.5" y="1.5" width="2.6" height="21" rx="1.3" fill="currentColor" />
-        <rect x="19.1" y="5.5" width="2.5" height="13" rx="1.25" fill="currentColor" />
-        <rect x="23.5" y="8.5" width="2.3" height="7" rx="1.15" fill="currentColor" />
+        <circle cx="2" cy="12" r="1.45" fill="currentColor" opacity="0.88" />
+        <rect x="5.3" y="7.8" width="2.4" height="8.4" rx="1.2" fill="currentColor" />
+        <rect x="9.5" y="4.6" width="2.45" height="14.8" rx="1.22" fill="currentColor" />
+        <rect x="13.78" y="1.6" width="2.55" height="20.8" rx="1.28" fill="currentColor" />
+        <rect x="18.1" y="4.6" width="2.45" height="14.8" rx="1.22" fill="currentColor" />
+        <rect x="22.3" y="7.8" width="2.4" height="8.4" rx="1.2" fill="currentColor" />
+        <circle cx="28" cy="12" r="1.45" fill="currentColor" opacity="0.88" />
       </svg>
       <span className="brand-wordmark">Talk2Stranger</span>
     </span>

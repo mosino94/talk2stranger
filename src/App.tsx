@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  ArrowRight,
   Bell,
   Clock,
-  Heart,
   Moon,
   Phone,
   Settings,
@@ -763,9 +763,16 @@ export const App: React.FC = () => {
         <LandingMenuDrawer
           open={drawerOpen}
           theme={theme}
+          notificationsOn={prefs.notifications}
           onClose={() => setDrawerOpen(false)}
           onOpenPage={openInfoPage}
           onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+          onToggleNotifications={() => {
+            const next = !prefs.notifications;
+            setPrefs((prev) => ({ ...prev, notifications: next }));
+            showToast(next ? 'Notifications enabled' : 'Notifications paused');
+          }}
+          onOpenInstallModal={() => void handleInstallButtonClick()}
           onStartTalking={() => beginMatching(selectedMode)}
           onOpenAppHome={() => {
             setView('app');
@@ -902,54 +909,30 @@ export const App: React.FC = () => {
           </nav>
         </div>
 
-        {/* Sleek Dark-Emerald Promo Card (exact pasted_2.png bottom-left) */}
+        {/* Sleek Glossy Instant Match Card (PC Sidebar) */}
         <button
           type="button"
-          className="rail-promo-card"
+          className="rail-quick-card"
           onClick={() => beginMatching(selectedMode, 1)}
           title="Find a Random Stranger"
         >
-          <span className="rail-promo-heart" aria-hidden="true">
-            <Heart size={20} strokeWidth={2} />
+          <span className="rail-quick-live">
+            <span className="online-dot" style={{ width: 6, height: 6 }} />
+            <span>{onlineCount.toLocaleString()} live now</span>
           </span>
-          <span className="rail-promo-title">
-            Meet new people.
-            <br />
-            Talk freely.
+          <span className="rail-quick-title">Instant Match</span>
+          <span className="rail-quick-sub">HD voice or live text chat</span>
+          <span className="rail-quick-cta">
+            <span>Start Talking</span>
+            <ArrowRight size={14} strokeWidth={2.3} />
           </span>
-          <svg
-            className="rail-promo-wave"
-            viewBox="0 0 220 44"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,28 C38,4 72,42 110,20 C148,0 182,36 220,16"
-              fill="none"
-              stroke="rgba(34,197,94,0.8)"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M0,34 C46,16 86,44 128,26 C168,8 194,38 220,24"
-              fill="none"
-              stroke="rgba(74,222,128,0.4)"
-              strokeWidth="1.2"
-            />
-          </svg>
         </button>
       </aside>
 
-      {/* Middle Panel Column (Sunset Lake Wallpaper + Light/Dark Scrim) */}
+      {/* Middle Panel Column (Clean Consistent Pearl / Obsidian Glass) */}
       <section
         className={`list-column ${isMobileFullStage ? 'mobile-hidden' : ''}`}
       >
-        <img
-          src={APP_IMAGES.lakeLight}
-          alt=""
-          className="list-column-wallpaper"
-        />
-        <div className="list-column-scrim" aria-hidden="true" />
-
         <div className="list-column-content">
           {(mainTab === 'friends' || mainTab === 'home') && (
             <FriendsView
@@ -1195,7 +1178,7 @@ export const App: React.FC = () => {
         </div>
       </aside>
 
-      {/* Mobile Floating 3-Tab Pill Bottom Navigation (1:1 match to pasted.png & pasted_4.png) */}
+      {/* Mobile Compact Floating 3-Tab Pill Bottom Navigation */}
       {showMobileBottomNav && (
         <nav className="mobile-bottom-nav" aria-label="Bottom navigation">
           <button
@@ -1205,9 +1188,9 @@ export const App: React.FC = () => {
             onClick={() => handleBottomTabClick('friends')}
           >
             {mainTab === 'friends' || mainTab === 'home' ? (
-              <FriendsFilledIcon size={25} />
+              <FriendsFilledIcon size={19} />
             ) : (
-              <FriendsOutlineIcon size={25} />
+              <FriendsOutlineIcon size={19} />
             )}
             <span>Friends</span>
             {(mainTab === 'friends' || mainTab === 'home') && (
@@ -1221,7 +1204,7 @@ export const App: React.FC = () => {
             className={`bottom-nav-btn ${mainTab === 'history' ? 'is-active' : ''}`}
             onClick={() => handleBottomTabClick('history')}
           >
-            <HistoryClockIcon size={24} />
+            <HistoryClockIcon size={19} />
             <span>History</span>
             {mainTab === 'history' && (
               <span className="bottom-nav-indicator" aria-hidden="true" />
@@ -1234,7 +1217,7 @@ export const App: React.FC = () => {
             className={`bottom-nav-btn ${mainTab === 'settings' ? 'is-active' : ''}`}
             onClick={() => handleBottomTabClick('settings')}
           >
-            <SettingsGearIcon size={24} />
+            <SettingsGearIcon size={19} />
             <span>Settings</span>
             {mainTab === 'settings' && (
               <span className="bottom-nav-indicator" aria-hidden="true" />

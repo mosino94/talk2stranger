@@ -9,7 +9,6 @@ import {
   UserPlus,
 } from 'lucide-react';
 import type { ChatMessage, StrangerProfile, ThemeMode } from '../types/app';
-import { APP_IMAGES } from '../assets/images';
 import {
   NextFilledIcon,
   PhoneFilledIcon,
@@ -97,13 +96,12 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
       className={`chat-stage ${theme === 'dark' ? 'chat-stage--dark' : 'chat-stage--light'}`}
       id="chat-screen"
     >
-      {/* Golden-Hour Sunset Lake Backdrop (gleams through dark overlay in Dark Mode) */}
-      <img
-        src={APP_IMAGES.lakeLight}
-        alt=""
-        className="chat-wallpaper"
-      />
-      <div className="chat-wallpaper-fade" aria-hidden="true" />
+      {/* Modern Layered Aurora Mesh & Micro-Pattern Backdrop */}
+      <div className="chat-modern-bg" aria-hidden="true">
+        <span className="chat-orb chat-orb--1" />
+        <span className="chat-orb chat-orb--2" />
+        <span className="chat-orb chat-orb--3" />
+      </div>
 
       {/* Clean Native Top Header (exact pasted.png top-right & pasted_2.png bottom-right) */}
       <header className="chat-header">
@@ -203,20 +201,30 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
         </div>
       </header>
 
-      {/* Live "On call" Return Banner */}
+      {/* Floating Frosted "On call" Dynamic-Island Pill */}
       {isOnCallInBackground && (
-        <button
-          type="button"
-          className="ongoing-call-banner"
-          id="banner-return-to-call"
-          onClick={onReturnToCall}
-        >
-          <span className="ongoing-call-left">
-            <span className="oncall-dot" />
-            <span>On call · {formatMiniTimer(callSeconds)}</span>
-          </span>
-          <span style={{ fontSize: 12, opacity: 0.92 }}>Tap to return</span>
-        </button>
+        <div className="ongoing-call-pill-wrap">
+          <button
+            type="button"
+            className="ongoing-call-pill"
+            id="banner-return-to-call"
+            onClick={onReturnToCall}
+          >
+            <span className="ongoing-call-left">
+              <span className="call-eq-bars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span className="ongoing-call-label">
+                On call <span className="ongoing-call-sep">·</span> {formatMiniTimer(callSeconds)}
+              </span>
+            </span>
+            <span className="ongoing-call-return-chip">
+              Return →
+            </span>
+          </button>
+        </div>
       )}
 
       {/* Refined Airy Message Bubbles (exact pasted.png & pasted_2.png proportions) */}
